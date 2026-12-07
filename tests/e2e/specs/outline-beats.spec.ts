@@ -16,6 +16,7 @@ function fixture(): VaultSpec {
       [CONTO]: "---\nstatus: rascunho\n---\n\n%% beat: o mar sobe %%\n\nO mar subiu devagar.\n\n%% beat: a casa %%\n",
       "Livros/O farol.md": "---\nstatus: rascunho\n---\n\nPremissa.\n",
       [CHAPTER]: "%% beat: a chegada %%\n\nEla chegou de barco.\n\n%% beat: a conversa %%\n",
+      "Livros/O farol/Capítulos/02 Volta.md": "",
     },
   };
 }
@@ -117,5 +118,18 @@ test.describe("1.2.1: beats in the outline panel", () => {
     const c = (await app.cursor())!;
     expect(c.file).toBe(CHAPTER);
     expect(c.text).toBe("Ela chegou de barco.");
+  });
+
+  test("5. chapters and beats render when Obsidian owns moreButton", async () => {
+    await app.openFile(CHAPTER);
+    await app.command("open-outline");
+    await app.page.evaluate(async () => {
+      const view = app.workspace.getLeavesOfType("escrita-outline")[0].view as any;
+      view.moreButton = document.createElement("button");
+      await view.refresh(true);
+    });
+    await expect(app.page.locator(".escrita-outline-chapter")).toHaveCount(2);
+    await expect(app.page.locator(".escrita-outline-title").filter({ hasText: "Volta" })).toHaveCount(1);
+    await expect(app.page.locator(BEAT).filter({ hasText: "a chegada" })).toHaveCount(1);
   });
 });

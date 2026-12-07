@@ -905,7 +905,7 @@ export class OutlineView extends ItemView {
     const title = this.makeField(line, "escrita-outline-title", row.title, t("outline.titlePlaceholder"), { field: "title", row });
     const meta = line.createDiv({ cls: "escrita-outline-meta" });
     this.renderMeta(meta, row);
-    this.moreButton(line, () => this.chapterMenu(row.file));
+    this.renderMoreButton(line, () => this.chapterMenu(row.file));
     const bar = group.createDiv({ cls: "escrita-outline-pbar-box" });
     this.renderBar(bar, row);
     const summary = this.makeField(group, "escrita-outline-summary", row.summary, t("outline.summaryPlaceholder"), { field: "summary", row });
@@ -963,7 +963,7 @@ export class OutlineView extends ItemView {
     const text = this.makeField(bl, "escrita-outline-beat-text", b.text, t("outline.beatPlaceholder"), { field: "beat", row, beat: i });
     const check = bl.createDiv({ cls: "escrita-outline-check" });
     if (b.written) { setIcon(check, "check"); setTooltip(check, t("outline.writtenTip")); }
-    this.moreButton(bl, () => this.beatMenu(row.file, i));
+    this.renderMoreButton(bl, () => this.beatMenu(row.file, i));
     bl.addEventListener("contextmenu", (e) => {
       e.preventDefault();
       this.beatMenu(row.file, i).showAtMouseEvent(e);
@@ -981,7 +981,7 @@ export class OutlineView extends ItemView {
   }
 
   /** A visible "⋯" button opening a row's menu (the touch path to every action). */
-  private moreButton(parent: HTMLElement, menu: () => Menu): void {
+  private renderMoreButton(parent: HTMLElement, menu: () => Menu): void {
     const btn = parent.createEl("button", { cls: "clickable-icon escrita-outline-more" });
     setIcon(btn, "more-horizontal");
     btn.setAttr("aria-label", t("outline.more"));
