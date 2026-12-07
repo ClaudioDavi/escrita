@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "metadata": {
+    "purpose": "Hand-labelled Italian stem and repetition challenge set for scripts/evaluate-italian.mjs",
+    "positives": "pairs that share a lexical family in ordinary Italian; equal keys are useful, not proof of synonymy",
+    "negatives": "pairs whose noun senses are deliberately disambiguated by context; some are homographs a stemmer cannot separate",
+    "context": "adversarial: the template is neutral and always places the two words in the same sentence",
+    "weighting": "type-unweighted: one pair counts once, whatever its frequency in prose",
+    "prevalence": "not representative of running prose; do not read the recall figure as expected real-world recall",
+    "example_senses": "porta (door)/porto (harbour), collo (neck)/colla (glue), pala (shovel)/palo (pole), botte (barrel)/botto (bang), sale (salt)/salire (to climb), fondo (bottom)/fondere (to melt)"
+  },
+  "template": "Osservava ${a} accanto a ${b}.",
+  "positives": [
+    ["casa", "case"], ["ragazzo", "ragazzi"], ["ragazza", "ragazze"],
+    ["amico", "amici"], ["amica", "amiche"], ["fuoco", "fuochi"],
+    ["luce", "luci"], ["occhio", "occhi"], ["voce", "voci"],
+    ["notte", "notti"], ["albero", "alberi"], ["città", "città"],
+    ["camminare", "camminava"], ["camminare", "camminando"],
+    ["parlare", "parlavano"], ["parlare", "parlandogli"],
+    ["leggere", "leggendo"], ["leggere", "leggendolo"],
+    ["scrivere", "scriveva"], ["scrivere", "scrivendole"],
+    ["vedere", "vedendo"], ["sentire", "sentiva"],
+    ["dormire", "dormendo"], ["finire", "finiscono"],
+    ["guardare", "guardandosi"], ["raccontare", "raccontarglielo"],
+    ["amore", "l’amore"], ["ombra", "un’ombra"],
+    ["acqua", "dell’acqua"], ["isola", "sull’isola"],
+    ["poesia", "poesie"], ["mano", "mani"], ["uomo", "uomini"],
+    ["andare", "andando"], ["fare", "facendo"], ["dire", "dicendo"],
+    ["buono", "buoni"], ["felice", "felici"], ["stanco", "stanchi"],
+    ["sorridere", "sorridendo"]
+  ],
+  "negatives": [
+    ["casa", "cane"], ["cane", "carne"], ["rosa", "riso"],
+    ["porta", "porto"], ["collo", "colla"], ["pala", "palo"],
+    ["botte", "botto"], ["amare", "amaro"], ["mente", "mentire"],
+    ["sole", "solo"], ["diva", "divano"], ["stato", "estate"],
+    ["comando", "cometa"], ["secondo", "secolo"],
+    ["gelato", "gelosia"], ["soldato", "solitudine"],
+    ["prato", "pratica"], ["fiume", "fumo"], ["sale", "salire"],
+    ["carta", "carota"], ["nave", "neve"], ["piede", "pietra"],
+    ["piano", "pianta"], ["foglia", "folla"], ["mare", "madre"],
+    ["viso", "visone"], ["canto", "cantina"], ["dono", "donna"],
+    ["luna", "lume"], ["seno", "senso"], ["sogno", "segno"],
+    ["riva", "arrivare"], ["vento", "avventura"], ["banco", "bianco"],
+    ["paese", "pausa"], ["vero", "verme"], ["cuore", "cura"],
+    ["fata", "fatto"], ["nodo", "nudo"], ["fondo", "fondere"]
+  ]
+}

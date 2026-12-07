@@ -35,8 +35,8 @@ Escrita needs Obsidian **1.13 or later**. It works on desktop and on phones.
 Escrita never contacts a server. Your writing stays in your vault.
 
 A fresh install takes the defaults of Obsidian's language, once: any Portuguese gives
-Portuguese defaults (statuses such as `rascunho`, folders such as `Capítulos`), and any other
-language gives English ones. They are saved, so they never change when Obsidian's language
+Portuguese defaults (statuses such as `rascunho`, folders such as `Capítulos`), Italian gives
+Italian defaults (`bozza`, `Capitoli`), and any other language gives English ones. They are saved, so they never change when Obsidian's language
 does. A fresh install also starts with the **Writer** set of features (see
 [Features and settings](features-and-settings.md)). If you update from an earlier version,
 nothing changes: your settings and switches stay as they were.
@@ -66,7 +66,7 @@ The window has two steps. Nothing is written until you press **Create** in the s
 - **What do you write?** **Short fiction**, **A novel** or **Both**. Short fiction makes a
   folder for short stories and essays (`Stories`). A novel makes a folder for books (`Books`), where
   each book gets a subfolder. Both makes the two.
-- **Language of the defaults.** **English** or **Português (Brasil)**. It starts on
+- **Language of the defaults.** **English**, **Português (Brasil)** or **Italiano**. It starts on
   Obsidian's language. It decides only the words Escrita writes into notes and uses as names:
   the status words, the folder and note names, the lists. The interface stays in Obsidian's
   language. The example notes and the home note are written in this language too.

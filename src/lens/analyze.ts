@@ -33,7 +33,8 @@ function windowBreaks(md: Markdown): number[] {
 export function analyze(md: Markdown, o: AnalyzeOptions, version = 0): LensResult {
   const mask = readMask(md, o);
   const toks = tokens(mask);
-  const sents = sentences(mask, md, o.lang ? stemLang(o.lang) : null);
+  const stemLanguage = o.lang ? stemLang(o.lang) : null;
+  const sents = sentences(mask, md, stemLanguage);
   const lay = sentenceLayout(toks, sents, mask);
   const pass: LensPass = {
     mask, tokens: toks, sentences: sents, ...passExtras(md, toks, o),
@@ -43,7 +44,7 @@ export function analyze(md: Markdown, o: AnalyzeOptions, version = 0): LensResul
   const on = (r: RuleId): boolean => o.rules.has(r) && (o.lang !== null || !LANG_RULES.has(r));
   const lex = o.lang ? LEXICON[o.lang] : null;
   let matches: Match[] = [];
-  if (on("echo")) matches = matches.concat(echoes(toks, windowBreaks(md), o, inferredNames(toks, sents)));
+  if (on("echo")) matches = matches.concat(echoes(toks, windowBreaks(md), o, inferredNames(toks, sents, stemLanguage)));
   if (on("adverb") && lex) matches = matches.concat(adverbs(toks, sents, o, lex));
   if (on("gerund") && lex) matches = matches.concat(gerunds(toks, sents, o, lex));
   if (on("crutch")) matches = matches.concat(crutches(toks, mask, o));

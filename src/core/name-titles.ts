@@ -9,6 +9,7 @@
 import type { StemLang } from "./stem";
 
 export const NAME_TITLES: Record<StemLang, readonly string[]> = {
+  it: ["Signor", "Signore", "Signora", "Signorina", "Sig", "Dott", "Dottore", "Dottoressa", "Prof", "Professore", "Professoressa", "Avvocato", "Don", "Fra", "Padre", "Suor", "Capitano", "Generale", "Zio", "Zia", "Nonno", "Nonna", "ssa", "ra", "na"],
   pt: ["Dona", "Dom", "Seu", "Sr", "Sra", "Srta", "Dr", "Dra", "Padre", "Frei", "Irmã", "Irmão", "Senhor", "Senhora", "Doutor", "Doutora", "Tia", "Tio", "Vó", "Vô", "Coronel", "Capitão", "Professor", "Professora"],
   en: ["Mr", "Mrs", "Ms", "Miss", "Dr", "Sir", "Lady", "Lord", "Aunt", "Uncle"],
 };

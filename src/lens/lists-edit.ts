@@ -9,6 +9,7 @@ export type ListName = keyof Lists;
 export type AddResult = { text: string } | { already: true } | { unreadable: true };
 
 const HEADING_WORDS: Record<LensLang, Record<ListName, string>> = {
+  it: { crutch: "Parole ricorrenti", names: "Nomi", ignore: "Ignora" },
   "pt-BR": { crutch: "Vícios", names: "Nomes", ignore: "Ignorar" },
   en: { crutch: "Crutch words", names: "Names", ignore: "Ignore" },
 };
@@ -126,11 +127,18 @@ export interface MenuEntry {
   word: boolean;
 }
 
-const CONNECTORS = new Set(["de", "da", "do", "das", "dos", "e", "of", "the", "van", "von", "di", "del", "la", "le"]);
+const CONNECTORS = new Set(["de", "da", "do", "das", "dos", "e", "of", "the", "van", "von", "di", "del", "dello", "della", "dei", "degli", "delle", "la", "le"]);
 
 function isUpperFirst(w: string): boolean {
   const c = Array.from(w)[0] ?? "";
   return c !== "" && c !== c.toLowerCase() && c === c.toUpperCase();
+}
+
+/** An Italian elided name (`d'Annunzio`, `L'Aquila`) counts as a name word for the menu. */
+function isNameWord(w: string): boolean {
+  if (isUpperFirst(w)) return true;
+  const m = /^(\p{L}+)['’](\p{Lu})/u.exec(w);
+  return !!m && ["d", "dell", "dall", "all", "nell", "sull", "gl", "quell", "quest", "tutt", "un", "l"].includes(m[1].toLowerCase());
 }
 
 /**
@@ -144,8 +152,8 @@ export function menuEntry(selected: string, wordAtCursor: string): MenuEntry | n
   if (!listable(entry)) return null;
   const words = entry.split(" ");
   if (words.length > 6) return null;
-  const name = isUpperFirst(words[0])
-    && words.slice(1).every((w) => isUpperFirst(w) || CONNECTORS.has(w.toLowerCase()))
+  const name = isNameWord(words[0])
+    && words.slice(1).every((w) => isNameWord(w) || CONNECTORS.has(w.toLowerCase()))
     && /\p{L}/u.test(words[words.length - 1]) && !CONNECTORS.has(words[words.length - 1].toLowerCase());
   return { entry, name, word: words.length === 1 };
 }

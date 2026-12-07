@@ -420,7 +420,7 @@ export function unitKey(unit: PieceUnit): string {
   return "common.unit.words";
 }
 
-/** "goals.days" + 1 → "goals.days.one"; anything else → ".other" (right for en and pt-BR, including 0). */
+/** "goals.days" + 1 → "goals.days.one"; anything else → ".other" (right for en, pt-BR and it, including 0). */
 export function pluralKey(base: string, n: number): string {
   return `${base}.${Math.round(n) === 1 ? "one" : "other"}`;
 }

@@ -51,7 +51,7 @@ export class ExplorerModule extends FeatureModule {
   private abbrev: Abbrev = { k: "{n}k", m: "{n}M" };
   private liveEditor: { editor: Editor; file: TFile } | null = null;
 
-  private readonly num: NumFmt = (n, d) => n.toLocaleString(lang(), { maximumFractionDigits: d });
+  private readonly num: NumFmt = (n, d) => n.toLocaleString(lang(), { maximumFractionDigits: d, useGrouping: true });
 
   private drawSoon = debounce(() => this.drawPending(), DRAW_MS, true);
   private fullSoon = debounce(() => this.redrawAll(), DRAW_MS, true);

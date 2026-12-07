@@ -17,6 +17,12 @@ describe("1.4 language defaults on load", () => {
     expect(migrateSettings(undefined)).toBeUndefined();
   });
 
+  it("a partial saved set migrates with that language's stages", () => {
+    expect(loadSettings({ defaultsLanguage: "it" }, "en").settings.stages.revision.words).toBe("revisione");
+    expect(loadSettings({ defaultsLanguage: "pt-BR" }, "en").settings.stages.revision.words).toBe("revisão");
+    expect(loadSettings({ defaultsLanguage: "en" }, "it").settings.stages.revision.words).toBe("revision");
+  });
+
   it("a 0.9 install loads as English whatever Obsidian's language", () => {
     const pt = loadSettings(saved09, "pt-br");
     const en = loadSettings(saved09, "en");

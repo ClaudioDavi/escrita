@@ -24,6 +24,12 @@ Task 3.1 pins what the lens finds in them, so a change in any rule shows in revi
   lovely, reply, July*), "started to" and "began to", crutch phrases (*all of a sudden,
   started to, sort of, felt, noticed, saw*), names *James* and *Anna* with the typos
   *Jaems* and *Anne*, the inflections *Anna's* and *Annas*, and two long sentences.
+- `racconto.it.md`: an Italian short story, with guillemets dialogue, a Markdown comment, an
+  abbreviation, curly apostrophes, enclitics and the Italian gerund/adverb exceptions.
+  `lens-italian.test.ts` pins its counts, exact offsets and forbidden findings.
+- `italian-pairs.json`: the hand-labelled Italian stem/repetition challenge corpus read
+  by `scripts/evaluate-italian.mjs`. It is evaluation data, not a lens fixture, and it
+  says in its metadata why its figures are type-unweighted and adversarial.
 
 Word lists note to use with these fixtures (headings are fixed aliases):
 

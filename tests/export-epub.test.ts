@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { describe, expect, it } from "vitest";
 import { exportDocOf } from "../src/core/export-pipeline";
-import { PTBR, SHUNN } from "../src/core/presets";
+import { ITALIAN, PTBR, SHUNN } from "../src/core/presets";
 import { epubIdentifier, epubLayout, epubModified, epubWriter, type EpubBook, type EpubCover } from "../src/export/writers/epub";
 import { bookSource, contoSource } from "./support/export-fixture";
 import { readZip } from "./support/zip-reader";
@@ -61,6 +61,13 @@ describe("epub writer: package", () => {
     expect(parts["OEBPS/content.opf"]).toContain("<dc:language>en-US</dc:language>");
     expect(parts["OEBPS/nav.xhtml"]).toContain("<h1>Contents</h1>");
     expect(entries.map((e) => e.path)).toContain("OEBPS/chapter-3.xhtml");
+  });
+
+  it("writes the Italian language and labels", () => {
+    const { parts } = open(bookOf(ITALIAN), ITALIAN);
+    expect(parts["OEBPS/content.opf"]).toContain("<dc:language>it</dc:language>");
+    expect(parts["OEBPS/nav.xhtml"]).toContain("<h1>Indice</h1>");
+    expect(parts["OEBPS/nav.xhtml"]).toContain("Inizio del contenuto");
   });
 
   it("without a cover leaves out the cover page, image, item, meta and spine entry", () => {

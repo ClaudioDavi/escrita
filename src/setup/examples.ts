@@ -49,6 +49,7 @@ export interface ExampleContext {
 export const EXAMPLE_CHAPTERS: Readonly<Record<DefaultsLanguage, readonly string[]>> = {
   en: ["01 Arrival.md", "02 The storm.md"],
   "pt-BR": ["01 Chegada.md", "02 A tempestade.md"],
+  it: ["01 Arrivo.md", "02 La tempesta.md"],
 };
 
 /** Targets, in the unit the writer counts in (words by default). */
@@ -92,6 +93,40 @@ const TEXTS: Readonly<Record<DefaultsLanguage, Texts>> = {
         beats: ["The storm closes the channel for three days", "Ines finds the keeper's logbook, last entry unfinished", "She writes the next line"],
         prose: [],
         placeholder: "what the last entry says",
+        target: 1500,
+      },
+    ],
+  },
+  it: {
+    story: {
+      beats: ["Mara e suo padre attraversano la baia prima dell'alba", "Il traghetto si ferma e nessuno dei due dice perché"],
+      prose: [
+        "La barca odorava di corda bagnata e gasolio. Mara sedeva a prua con il termos del padre tra le ginocchia, osservando la riva opposta che sembrava rifiutarsi di avvicinarsi.",
+        "«Puoi prendere il timone, se vuoi», disse lui. Lei scosse la testa. Prendere il timone significava decidere dove andare.",
+      ],
+      placeholder: "il nome della città che stanno lasciando",
+    },
+    book: {
+      premise: [
+        "Ines prende in consegna un faro che non ha un guardiano da trent'anni. Il mare sembra non essersene accorto.",
+        "Usa questa nota per ciò che tiene insieme il libro: la premessa, i personaggi e le regole del luogo. Ogni capitolo può avere un obiettivo proprio; questo è quello predefinito.",
+      ],
+      placeholder: "il vero nome dell'isola",
+    },
+    chapters: [
+      {
+        beats: ["Ines raggiunge l'isola e trova la porta aperta", "In cima brilla già una luce"],
+        prose: [
+          "La barca dei rifornimenti la lasciò sul molo con due casse e una chiave che si rivelò inutile. La porta cedette alla prima spinta, come se aspettasse qualcuno.",
+          "Salì la scala a chiocciola contando i gradini, perché contare era più facile che farsi domande. Al centododicesimo gradino vide il bagliore sopra di lei.",
+        ],
+        placeholder: "chi ha lasciato la lampada accesa",
+        target: 1200,
+      },
+      {
+        beats: ["La tempesta chiude il canale per tre giorni", "Ines trova il diario del guardiano, con l'ultima annotazione incompleta", "Scrive la riga successiva"],
+        prose: [],
+        placeholder: "che cosa dice l'ultima annotazione",
         target: 1500,
       },
     ],

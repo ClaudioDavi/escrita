@@ -12,11 +12,11 @@ const KEYS = [
   "settings.lens.showDialogue", "settings.lens.showReadability", "settings.lens.showReadability.desc",
   ...RULES.filter((r) => r !== "adverb").map((r) => `settings.lens.rule.${r}.desc`),
   "settings.lens.rule.adverb.pt-BR.desc", "settings.lens.rule.adverb.en.desc", "settings.lens.rule.adverb.none.desc",
-  "settings.lens.rule.gerund.en.desc",
+  "settings.lens.rule.gerund.en.desc", "settings.lens.rule.gerund.it.desc", "settings.lens.rule.adverb.it.desc",
 ];
 
 describe("lens settings strings", () => {
-  for (const lang of ["en", "pt-BR"]) {
+  for (const lang of ["en", "pt-BR", "it"]) {
     it(`${lang} has every key, and a name for every rule`, () => {
       for (const k of KEYS) expect([k, coreStrings[lang][k]]).toEqual([k, expect.any(String)]);
       for (const r of RULES) expect(lensStrings[lang][`lens.rule.${r}`]).toEqual(expect.any(String));

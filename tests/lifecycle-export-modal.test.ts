@@ -87,7 +87,7 @@ describe("the export modal: a book (board 26 a)", () => {
     expect([...el.querySelectorAll("[aria-label='What'] button")].map((b) => b.textContent)).toEqual(["This chapter", "The whole book"]);
     expect(el.textContent).toContain("All (3)");
     expect(el.querySelector(".escrita-export-hint")!.textContent).toBe("1 chapter is always left out: 02 Rascunho (compile: false).");
-    expect([...el.querySelectorAll("[aria-label='Template'] button")].map((b) => b.textContent)).toEqual(["ShunnLetter, English", "pt-BRA4, dialogue dash"]);
+    expect([...el.querySelectorAll("[aria-label='Template'] button")].map((b) => b.textContent)).toEqual(["ShunnLetter, English", "pt-BRA4, dialogue dash", "ItalianoA4, Italian"]);
     expect(el.querySelector(".escrita-export-where")!.textContent)
       .toBe("Writes Escrita/Exports/A Casa (pt-BR).docx. Title page with about 100 words, dedication and epigraph from the book note.");
   });

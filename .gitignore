@@ -11,3 +11,8 @@ data.json
 # end-to-end run output (docs/TESTING.md)
 /tests/e2e/report/
 /test-results/
+
+# local agent tooling and manual-acceptance artifacts
+.opencode/
+.agents-*/
+dist/

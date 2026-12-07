@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { exportDocOf, type ExportDoc } from "../src/core/export-pipeline";
-import { PTBR, SHUNN } from "../src/core/presets";
+import { ITALIAN, PTBR, SHUNN } from "../src/core/presets";
 import { docxWriter } from "../src/export/writers/docx";
 import { bookSource, contoSource } from "./support/export-fixture";
 import { readZip } from "./support/zip-reader";
@@ -140,6 +140,17 @@ describe("docx writer: title page", () => {
     const d2 = book(PTBR);
     d2.count = { amount: 9000, unit: "characters" };
     expect(textOf(paras(open(d2, PTBR).doc)[0])).toContain("cerca de 9.000 caracteres");
+  });
+
+  it("Italian labels and number format", () => {
+    const d = book(ITALIAN);
+    d.count = { amount: 12480, unit: "words" };
+    const first = paras(open(d, ITALIAN).doc)[0];
+    expect(textOf(first)).toContain("circa 12.500 parole");
+    const d2 = book(ITALIAN);
+    d2.count = { amount: 9000, unit: "characters" };
+    expect(textOf(paras(open(d2, ITALIAN).doc)[0])).toContain("circa 9.000 caratteri");
+    expect(open(d, ITALIAN).parts["word/styles.xml"]).toContain('w:lang w:val="it"');
   });
 
   it("no count line for an empty work, and the count shares line 1 even with no contact", () => {

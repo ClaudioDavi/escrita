@@ -290,7 +290,7 @@ export function showPovMenu(
 export function serialDateText(date: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
   const m = parseDay(date);
-  return m.isValid() ? m.format(lang() === "pt-BR" ? "D MMM" : "MMM D") : date;
+  return m.isValid() ? m.format(lang() === "en" ? "MMM D" : "D MMM") : date;
 }
 
 /** The serial line's parts, as text: "Gap: 04", "Next: 04 A escada", "last published 30 Sep" (the gap first, board 32b). */

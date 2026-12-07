@@ -13,7 +13,7 @@ export function deskSettingsItems(ui: SettingsUi, plugin: EscritaPlugin): Settin
       textRow(ui, {
         name: t("settings.homeNote"),
         desc: t("settings.homeNote.desc"),
-        placeholder: lang() === "pt-BR" ? "Início.md" : "Home.md",
+        placeholder: lang() === "pt-BR" ? "Início.md" : lang() === "it" ? "Inizio.md" : "Home.md",
         get: () => s.homeNote,
         set: (v) => { s.homeNote = v; },
       }),

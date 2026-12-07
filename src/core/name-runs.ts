@@ -28,6 +28,7 @@ import type { Markdown } from "./markdown";
 import { foldName } from "./names";
 import type { Sentence } from "./sentences";
 import { normalizeWord, type StemLang } from "./stem";
+import { italianNameElisionTail } from "./stem/it";
 import { isStopWord } from "./stem/stopwords";
 import type { Token } from "./tokens";
 import { readMask } from "./wordcount";
@@ -38,6 +39,8 @@ export interface NameRun {
   to: number;
   /** the run as written in the mask, words joined by one space: "Rio Pequeno" */
   text: string;
+  /** the document slice from the first written token to the last: "L'Aquila" while text is "Aquila" */
+  written: string;
   /** foldName(text): what counts, "Not names" and the known-name test compare */
   key: string;
 }
@@ -45,6 +48,7 @@ export interface NameRun {
 /** Lowercase words that join two capitalized words into one name, by language. */
 export const NAME_JOINERS: Record<StemLang, readonly string[]> = {
   pt: ["de", "da", "do", "das", "dos"],
+  it: ["di", "de", "del", "dello", "della", "dei", "degli", "delle", "da"],
   en: [],
 };
 
@@ -77,36 +81,52 @@ export function nameRuns(
     while (t < toks.length && toks[t].from < s.from) t++;
     if (t < toks.length && toks[t].from < s.to) starts.add(t);
   }
+  // Italian elided names: `d'Andrea` and `L'Andrea` start with an article/preposition.
+  // Keep the written token so a run like `Gabriele d'Annunzio` is not split at the
+  // apostrophe; use the tail only when the elided token itself starts the run.
+  // Uppercase bare D stays whole (D'Angelo/D'Andrea are surnames).
+  const units = toks.map((tk) => {
+    if (lang === "it") {
+      const tail = italianNameElisionTail(tk.text);
+      if (tail && capitalized(tail)) {
+        return { from: tk.from, to: tk.to, text: tk.text, elided: true, tail, tailFrom: tk.to - tail.length };
+      }
+    }
+    return { from: tk.from, to: tk.to, text: tk.text, elided: false, tail: "", tailFrom: tk.from };
+  });
+  const leadText = (u: typeof units[number]): string => (u.elided ? u.tail : u.text);
+  const leadFrom = (u: typeof units[number]): number => (u.elided ? u.tailFrom : u.from);
   const out: NameRun[] = [];
   let i = 0;
-  while (i < toks.length) {
-    if (!capitalized(toks[i].text) || PRONOUN_I.test(toks[i].text)) { i++; continue; }
+  while (i < units.length) {
+    if (!capitalized(leadText(units[i])) || PRONOUN_I.test(leadText(units[i]))) { i++; continue; }
     // extend the run: first..last are token indexes of capitalized words (joiners between)
     let last = i;
     for (;;) {
-      const a = toks[last];
-      const b = toks[last + 1];
+      const a = units[last];
+      const b = units[last + 1];
       if (!b || !GAP.test(mask.slice(a.to, b.from))) break;
-      if (capitalized(b.text) && !PRONOUN_I_CONTRACTED.test(b.text)) { last += 1; continue; }
-      const c = toks[last + 2];
-      if (c && joiners.includes(b.text) && capitalized(c.text) && GAP.test(mask.slice(b.to, c.from))) { last += 2; continue; }
+      if ((capitalized(b.text) || b.elided) && !PRONOUN_I_CONTRACTED.test(b.text)) { last += 1; continue; }
+      const c = units[last + 2];
+      if (c && joiners.includes(b.text) && (capitalized(c.text) || c.elided) && GAP.test(mask.slice(b.to, c.from))) { last += 2; continue; }
       break;
     }
     let first = i;
     i = last + 1;
-    if (starts.has(first)) {
-      // a name that starts a sentence loses a leading stop word; otherwise the run is skipped
-      if (!lang || !isStopWord(normalizeWord(toks[first].text), lang)) continue;
+    if (starts.has(first) && !units[first].elided) {
+      // a name that starts a sentence loses a leading stop word; otherwise the run is skipped.
+      // An elided article/preposition already was the leading stop word.
+      if (!lang || !isStopWord(normalizeWord(units[first].text), lang)) continue;
       first += 1;
       if (first > last) continue;
-      if (!capitalized(toks[first].text)) first += 1;   // a joiner can't lead
+      if (!capitalized(units[first].text) && !units[first].elided) first += 1;   // a joiner can't lead
       if (first > last) continue;
     }
-    if (first === last && toks[first].text.length < 2) continue;
+    if (first === last && leadText(units[first]).length < 2) continue;
     const words: string[] = [];
-    for (let k = first; k <= last; k++) words.push(toks[k].text);
+    for (let k = first; k <= last; k++) words.push(k === first ? leadText(units[k]) : units[k].text);
     const text = words.join(" ");
-    out.push({ from: toks[first].from, to: toks[last].to, text, key: foldName(text) });
+    out.push({ from: leadFrom(units[first]), to: units[last].to, text, written: mask.slice(units[first].from, units[last].to), key: foldName(text) });
   }
   return out;
 }

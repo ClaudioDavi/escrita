@@ -1,8 +1,8 @@
 // The default sets in the writer's language (1.0, SF 10; PLAN-1.0 Q1, Q2). Pure data and
 // functions, no Obsidian imports: settings.ts builds `defaultsFor` on top of this file, and
 // the setup reads `SETUP_NAMES`. Since 1.1.1 the sets are read off the settings table
-// (core/settings-schema.ts): a key is in the sets when its row has a `lang`, and the pt-BR words
-// are written there, beside the English defaults.
+// (core/settings-schema.ts): a key is in the sets when its row has a `lang`, and the pt-BR and
+// Italian words are written there, beside the English defaults.
 //
 // What a set holds: the word-bearing settings only, the words Escrita writes into notes or
 // reads as folder and note names (stage words, folders, unnumbered titles, submission
@@ -10,7 +10,7 @@
 // same in every language and comes from DEFAULT_SETTINGS.
 //
 // What a set never holds: property NAMES (`status`, `target`, `type`…). They are keys in
-// the writer's notes and stay English in both sets; a pt-BR vault with `status: rascunho`
+// the writer's notes and stay English in every set; a pt-BR vault with `status: rascunho`
 // is the author's own. Rule 6 holds: every value here is still a setting the writer can
 // change, and the author's values live in their data.json.
 //
@@ -85,14 +85,14 @@ function deepFreeze<T>(v: T): T {
 function setOf(lang: DefaultsLanguage): LanguageDefaults {
   const out: Record<string, unknown> = {};
   for (const k of SET_KEYS) {
-    const row = SETTINGS_SCHEMA[k] as { default: unknown; ptBR: unknown };
-    out[k] = cloneValue(lang === "en" ? row.default : row.ptBR);
+    const row = SETTINGS_SCHEMA[k] as { default: unknown; ptBR: unknown; it: unknown };
+    out[k] = cloneValue(lang === "en" ? row.default : lang === "it" ? row.it : row.ptBR);
   }
   return out as unknown as LanguageDefaults;
 }
 
 /** The sets, frozen: read them, never hand them to live settings (use `overlayDefaults`). */
-export const LANGUAGE_DEFAULTS: Readonly<Record<DefaultsLanguage, Readonly<LanguageDefaults>>> = deepFreeze({ en: setOf("en"), "pt-BR": setOf("pt-BR") });
+export const LANGUAGE_DEFAULTS: Readonly<Record<DefaultsLanguage, Readonly<LanguageDefaults>>> = deepFreeze({ en: setOf("en"), "pt-BR": setOf("pt-BR"), it: setOf("it") });
 
 /**
  * `base` with one language's set laid over it: a complete, fresh settings object that
@@ -155,6 +155,14 @@ export const SETUP_NAMES: Readonly<Record<DefaultsLanguage, Readonly<SetupNames>
     examplePrefix: "Example · ",
     exampleStory: "Example · The crossing",
     exampleBook: "Example · The lighthouse",
+  },
+  it: {
+    homeNote: "Inizio.md",
+    storiesFolder: "Racconti",
+    booksFolder: "Libri",
+    examplePrefix: "Esempio · ",
+    exampleStory: "Esempio · La traversata",
+    exampleBook: "Esempio · Il faro",
   },
   "pt-BR": {
     homeNote: "Início.md",

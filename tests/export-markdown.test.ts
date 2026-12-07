@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   aboutCount, chapterHeadings, droppedIn, exportDocOf, fillTemplate, type ExportDoc,
 } from "../src/core/export-pipeline";
-import { PRESETS, PTBR, SHUNN, presetById } from "../src/core/presets";
+import { ITALIAN, PRESETS, PTBR, SHUNN, presetById } from "../src/core/presets";
 import { markdownWriter } from "../src/export/writers/markdown";
 import { segment as segmentOf } from "../src/core/markdown";
 import { bookSource, contoSource, fixtureChapters, read } from "./support/export-fixture";
@@ -96,6 +96,14 @@ describe("markdown writer: details", () => {
     };
     expect(markdownWriter.write(doc, PTBR)).toBe("# T\n\npor Ana Souza\n\n---\n\n## Capítulo 1\n");
   });
+
+  it("writes the Italian preset labels", () => {
+    const doc = exportDocOf(contoSource(), O);
+    expect(markdownWriter.write(doc, ITALIAN)).toContain("di Ana Souza");
+    expect(chapterHeadings([{ number: 1, title: "A" }], ITALIAN.chapterHeading)).toEqual(["Capitolo 1: A"]);
+    expect(ITALIAN.contentsLabel).toBe("Indice");
+    expect(ITALIAN.endMark).toBe("FINE");
+  });
 });
 
 describe("export pipeline helpers", () => {
@@ -166,7 +174,9 @@ describe("export pipeline helpers", () => {
     expect(new Set(PRESETS.map((p) => p.id)).size).toBe(PRESETS.length);
     expect(SHUNN.page).toEqual({ width: 612, height: 792, margin: 72 });
     expect(PTBR.page.width).toBeCloseTo(595.3);
+    expect(ITALIAN.page.width).toBeCloseTo(595.3);
     expect(presetById("ptbr")).toBe(PTBR);
+    expect(presetById("it")).toBe(ITALIAN);
     expect(presetById("nope")).toBe(PRESETS[0]);
   });
 });

@@ -19,10 +19,12 @@ describe("languageOf", () => {
 });
 
 describe("isDefaultsLanguage", () => {
-  it("knows the two sets only", () => {
-    expect(DEFAULTS_LANGUAGES).toEqual(["en", "pt-BR"]);
+  it("knows the three supported sets only", () => {
+    expect(DEFAULTS_LANGUAGES).toEqual(["en", "pt-BR", "it"]);
     expect(isDefaultsLanguage("en")).toBe(true);
     expect(isDefaultsLanguage("pt-BR")).toBe(true);
+    expect(isDefaultsLanguage("it")).toBe(true);
+    for (const l of ["it", "it-IT", "IT_it", " it "]) expect(languageOf(l)).toBe("it");
     for (const v of ["pt", "pt-br", "es", "", null, 1, {}]) expect(isDefaultsLanguage(v)).toBe(false);
   });
 });

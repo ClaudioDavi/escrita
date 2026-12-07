@@ -8,7 +8,7 @@ them; when this file and a doc disagree, the doc wins (and fix this file).
 
 An Obsidian plugin for fiction writers (TypeScript, CodeMirror 6, esbuild, vitest),
 inspired by NEO. Public and generic: any vault, any language, theme-friendly,
-mobile-safe (`isDesktopOnly: false`). Portuguese first (pt-BR and English strings).
+mobile-safe (`isDesktopOnly: false`). Three locales: pt-BR first, then English and Italian.
 It is the **writing and revision** plugin; planning boards (corkboard, plot grid,
 beat sheets) belong to StoryLine, and Escrita doesn't compete there.
 
@@ -24,7 +24,7 @@ next months are short fiction (contos, essays), so short-fiction features come f
 | How the code is organized, module specs, conventions | `docs/ARCHITECTURE.md` |
 | Code improvements to schedule | `docs/IMPROVEMENTS.md` |
 | User-facing features, settings, commands, changelog, release steps | `README.md` |
-| User guide, English and pt-BR (0.7: features and settings, writing, the world) | `docs/guide/en/` and `docs/guide/pt-BR/`, same file names; plan in `docs/ROADMAP.md`, "Documentation" |
+| User guide, English, pt-BR and Italian | `docs/guide/en/`, `docs/guide/pt-BR/` and `docs/guide/it/`; plan in `docs/ROADMAP.md`, "Documentation" |
 | Background research (local only, git-ignored) | `reports/Obsidian fiction writing gaps.md`, `research_notes/` |
 | Approved UI design (mockups) | design canvas https://claude.ai/artifact/DGww2xWiadXRuWqVv2jFv6 |
 
@@ -156,7 +156,7 @@ These decide most design questions. Full text in ARCHITECTURE.md, "Conventions".
   to `isSceneBreakLine` in `core/markers.ts`.
 - **Pure logic in files without `obsidian` imports**, tested with vitest in
   `tests/<module>*.test.ts`. Obsidian-facing code stays thin.
-- **Strings**: `t("<module>.<key>")` with English and pt-BR in
+- **Strings**: `t("<module>.<key>")` with English, pt-BR and Italian in
   `src/<module>/strings.ts`; numbers through `fmt`, units through `unitAmount`/`plural`.
   Sentence case.
 - **Styles**: `escrita-` class prefix, module `styles.css`, Obsidian CSS variables or
@@ -224,7 +224,7 @@ An edit at the cursor of the editor that triggered it may write straight to that
   ROADMAP.md under the version, preferably one the version's features lean on.
 - **When a version ships**: move its row to "Shipped" in ROADMAP.md, add the changelog
   entry to README.md, write or update the user guide pages for its features in
-  `docs/guide/` (English and pt-BR; ROADMAP.md, "Documentation"), move the improvement
+  `docs/guide/` (English, pt-BR and Italian where translated; ROADMAP.md, "Documentation"), move the improvement
   to "Done" in IMPROVEMENTS.md, mark the feature shipped in its topic roadmap, and plan
   the next version in ROADMAP.md before editing the topic roadmaps.
 - **Release mechanics**: `npm version <patch|minor> --no-git-tag-version` (updates
@@ -255,7 +255,7 @@ and what upkeep it asks of the writer.
   false`, "Appears in" (the names matcher, the mentions index), names in spellcheck and the
   lens, POV and status in the outline, per-chapter targets (U 1.1, U 1.2, U 1.4, N 1, N 2).
   Improvements: IMPROVEMENTS 6 and chapter rows (IMPROVEMENTS 7). First version with the
-  user guide in `docs/guide/` (English and pt-BR; The world, Features and settings, Writing).
+  user guide in `docs/guide/` (English, pt-BR and Italian; The world, Features and settings, Writing).
 - **0.8 (shipped), submitting work**: Markdown and DOCX export (Shunn and pt-BR presets) for a
   note and a book, submissions (N 7, SF 12). The companion-plugin guide (N 6) was dropped.
   Improvements: each module owns its settings section (IMPROVEMENTS 11, 20), the export

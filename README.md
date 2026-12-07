@@ -17,6 +17,7 @@
   <a href="#install">Install</a> ·
   <a href="docs/guide/en/getting-started.md">Getting started</a> ·
   <a href="docs/guide/pt-BR/getting-started.md">Comece aqui (português)</a> ·
+  <a href="docs/guide/it/getting-started.md">Primi passi (italiano)</a> ·
   <a href="#what-escrita-does">Features</a> ·
   <a href="#changelog">Changelog</a>
 </p>
@@ -41,27 +42,27 @@ It needs Obsidian **1.13 or later**. It works on desktop and on phones.
 2. The setup shows everything before it creates anything. Pick a starting point (Essentials, Writer or Everything), a layout, and the folders and examples you want.
 3. Open the example short story or book, or run **New work…** (a short story or a book, from a title), and write. Escrita sets no hotkeys; bind the commands you use in Settings → Hotkeys.
 
-Step by step: [Getting started](docs/guide/en/getting-started.md) ([Português](docs/guide/pt-BR/getting-started.md)).
+Step by step: [Getting started](docs/guide/en/getting-started.md) ([Português](docs/guide/pt-BR/getting-started.md) · [Italiano](docs/guide/it/getting-started.md)).
 
 ![The setup: pick what you write and a starting point, review every note, folder and setting it will create, then create them. It ends on the home note.](docs/images/set-up-a-vault.gif)
 
 ## What Escrita does
 
-Each part is a switch on the Features page, so you can turn off what you don't use. Every command and setting is described in the guide for its group. The guides are in English and in Brazilian Portuguese.
+Each part is a switch on the Features page, so you can turn off what you don't use. Every command and setting is described in the guide for its group. The guides are in English, Brazilian Portuguese and Italian.
 
-**Features and settings.** The Features page turns each part on or off. It has three starting points (Essentials, Writer, Everything), and a fresh install takes its defaults (status words, folder names) from Obsidian's language. A feature that is off isn't loaded, and its data stays. Guide: [English](docs/guide/en/features-and-settings.md) · [Português](docs/guide/pt-BR/features-and-settings.md).
+**Features and settings.** The Features page turns each part on or off. It has three starting points (Essentials, Writer, Everything), and a fresh install takes its defaults (status words, folder names) from Obsidian's language. A feature that is off isn't loaded, and its data stays. Guide: [English](docs/guide/en/features-and-settings.md) · [Português](docs/guide/pt-BR/features-and-settings.md) · [Italiano](docs/guide/it/features-and-settings.md).
 
-**Writing.** **New work…**, **New short story**, **New screenplay** and **New book** start a note that is already a work in the draft stage, from a built-in template or a note of yours, with the cursor in the prose; the home note has the same two buttons. The outline sits in the sidebar and lists your chapters and their beats, with point of view, filters, a board and a "Read the book" view; "Read this note" reads a short story, an essay or a collection the same way. Goals, pacing, sprints, days off, targets for a single short story or essay, placeholders, Enter flow, smart typography, dialogue focus, moving a paragraph or scene, templates, spellcheck on demand and word counts in the file explorer are here too. A note whose form is `screenplay` is laid out as on the page in Live Preview, with Tab and Enter as in a screenwriting program, capitals as you type, and suggestions for cues, places and times of day (the screenplay editor, in [Screenplays](docs/guide/en/screenplays.md#write-in-the-editor)). Guide: [English](docs/guide/en/writing.md) · [Português](docs/guide/pt-BR/writing.md).
+**Writing.** **New work…**, **New short story**, **New screenplay** and **New book** start a note that is already a work in the draft stage, from a built-in template or a note of yours, with the cursor in the prose; the home note has the same two buttons. The outline sits in the sidebar and lists your chapters and their beats, with point of view, filters, a board and a "Read the book" view; "Read this note" reads a short story, an essay or a collection the same way. Goals, pacing, sprints, days off, targets for a single short story or essay, placeholders, Enter flow, smart typography, dialogue focus, moving a paragraph or scene, templates, spellcheck on demand and word counts in the file explorer are here too. A note whose form is `screenplay` is laid out as on the page in Live Preview, with Tab and Enter as in a screenwriting program, capitals as you type, and suggestions for cues, places and times of day (the screenplay editor, in [Screenplays](docs/guide/en/screenplays.md#write-in-the-editor)). Guide: [English](docs/guide/en/writing.md) · [Português](docs/guide/pt-BR/writing.md) · [Italiano](docs/guide/it/writing.md).
 
 ![Writing under the outline: a chapter's planned beats show as faint labels in the editor; typing under one ticks it off, with the quotes curled and the ellipsis set as you type, and a new beat is added from the outline.](docs/images/outline-and-beats.gif)
 
-**Tracking.** Works move through five stages (idea, draft, revision, ready, published), mapped to your own status words. The home note shows what to write today and opens each work where you left off. Writing mode strips the screen down to the note, and on a computer it keeps the line you are typing two thirds of the way down while the note scrolls (the **Typewriter scroll in writing mode** setting: tracked notes, every note or off). A snapshot is taken at each stage change. Guide: [English](docs/guide/en/tracking.md) · [Português](docs/guide/pt-BR/tracking.md).
+**Tracking.** Works move through five stages (idea, draft, revision, ready, published), mapped to your own status words. The home note shows what to write today and opens each work where you left off. Writing mode strips the screen down to the note, and on a computer it keeps the line you are typing two thirds of the way down while the note scrolls (the **Typewriter scroll in writing mode** setting: tracked notes, every note or off). A snapshot is taken at each stage change. Guide: [English](docs/guide/en/tracking.md) · [Português](docs/guide/pt-BR/tracking.md) · [Italiano](docs/guide/it/tracking.md).
 
-**Revision.** The revision lens underlines what is worth rereading (echoes, adverbs, gerunds, crutch words, name variants, long sentences) and never changes your text. Its Rhythm section draws one bar per sentence of a paragraph, so a run of sentences of the same length shows. Snapshots keep named and automatic copies of a note that you can compare word by word and restore. Darlings keep the passages you cut, restorable to where they came from. Guide: [English](docs/guide/en/revision.md) · [Português](docs/guide/pt-BR/revision.md).
+**Revision.** The revision lens underlines what is worth rereading (echoes, adverbs, gerunds, crutch words, name variants, long sentences) and never changes your text. Its Rhythm section draws one bar per sentence of a paragraph, so a run of sentences of the same length shows. Snapshots keep named and automatic copies of a note that you can compare word by word and restore. Darlings keep the passages you cut, restorable to where they came from. Guide: [English](docs/guide/en/revision.md) · [Português](docs/guide/pt-BR/revision.md) · [Italiano](docs/guide/it/revision.md).
 
 ![Revising a chapter: the revision lens underlines echoes and a misspelled name, a paragraph goes to the darlings, and the chapter is compared word by word with its first draft.](docs/images/revision-lens.gif)
 
-**Publishing.** The publish check looks for open comments, placeholders and unwritten beats before you mark a note published. Export writes Markdown, DOCX or EPUB (Shunn and pt-BR templates), for a note, a book or a collection of short stories. A screenplay, a note written in Fountain, exports as a PDF (US Letter or A4) or as a Fountain file. Submissions record where a work was sent and what came back. Guide: [English](docs/guide/en/publishing.md) · [Português](docs/guide/pt-BR/publishing.md). Screenplays: [English](docs/guide/en/screenplays.md) · [Português](docs/guide/pt-BR/screenplays.md).
+**Publishing.** The publish check looks for open comments, placeholders and unwritten beats before you mark a note published. Export writes Markdown, DOCX or EPUB (Shunn, pt-BR and Italian templates), for a note, a book or a collection of short stories. A screenplay, a note written in Fountain, exports as a PDF (US Letter or A4) or as a Fountain file. Submissions record where a work was sent and what came back. Guide: [English](docs/guide/en/publishing.md) · [Português](docs/guide/pt-BR/publishing.md) · [Italiano](docs/guide/it/publishing.md). Screenplays: [English](docs/guide/en/screenplays.md) · [Português](docs/guide/pt-BR/screenplays.md) · [Italiano](docs/guide/it/screenplays.md).
 
 ![Publishing a chapter: "Publish next chapter" stops on a placeholder, the line is written and the chapter published, then the book is exported as an EPUB with a preview.](docs/images/publish-and-export.gif)
 
@@ -69,7 +70,7 @@ Each part is a switch on the Features page, so you can turn off what you don't u
 
 The same as a video: [screenplay-export.mp4](docs/images/screenplay-export.mp4).
 
-**The world.** A shared universe of characters, places, objects, groups and events, with "Appears in", unlinked mentions, names in the editor and the revision lens, and open threads you plant in one story for a later one. Guide: [English](docs/guide/en/the-world.md) · [Português](docs/guide/pt-BR/the-world.md).
+**The world.** A shared universe of characters, places, objects, groups and events, with "Appears in", unlinked mentions, names in the editor and the revision lens, and open threads you plant in one story for a later one. Guide: [English](docs/guide/en/the-world.md) · [Português](docs/guide/pt-BR/the-world.md) · [Italiano](docs/guide/it/the-world.md).
 
 ## Privacy
 
@@ -81,8 +82,13 @@ Escrita follows Obsidian's language setting. It ships in:
 
 - English
 - Português (Brasil)
+- Italiano
 
-To add a language, add a key for it (for example `es` or `fr`) with translated strings to `src/strings.ts` and to each `src/*/strings.ts`. English is the source of truth. Missing strings fall back to English. Pull requests are welcome.
+The interface, the setup defaults and the user guide follow the language. The revision
+lens also works in Italian (Snowball stemming, Italian adverbs and gerunds, Gulpease).
+To add a language, add a key for it (for example `es` or `fr`) with translated strings
+to `src/strings.ts` and to each `src/*/strings.ts`. English is the source of truth.
+Missing strings fall back to English. Pull requests are welcome.
 
 ## Development
 
@@ -91,6 +97,7 @@ npm install
 npm run dev      # bundle styles.css once, then rebuild main.js on every change
 npm run build    # type check, bundle styles.css and make a production main.js
 npm test         # unit tests
+npm run package  # dist/escrita-<version>.zip with main.js, manifest.json, styles.css
 ```
 
 To try your build, link or copy the repository folder into a test vault's `.obsidian/plugins/escrita/`.
