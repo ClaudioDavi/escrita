@@ -125,9 +125,9 @@ export function droppedIn(doc: ExportDoc): { part: number; dropped: Manuscript["
  * convert (DOCX: twentieths of a point). Templates use `{name}` slots.
  */
 export interface Preset {
-  /** "shunn", "pt-BR"; also the file name suffix: `<title> (<id>).docx` (Q3) */
+  /** "shunn", "ptbr", "it"; also the file name suffix: `<title> (<label>).docx` (Q3) */
   id: string;
-  /** BCP 47 tag of the manuscript: "en-US", "pt-BR" (DOCX `w:lang`, number formatting) */
+  /** BCP 47 tag of the manuscript: "en-US", "pt-BR", "it" (DOCX `w:lang`, number formatting) */
   language: string;
   /** Letter 612 × 792, A4 595.3 × 841.9; one margin on every side */
   page: { width: number; height: number; margin: number };
@@ -214,7 +214,7 @@ export function titlePageOf(doc: ExportDoc, preset: Pick<Preset, "countLabel" | 
   return {
     contact: [doc.author.name.trim(), ...doc.author.contact.map((c) => c.trim())].filter((c) => c !== ""),
     count: doc.count.amount > 0
-      ? fillTemplate(preset.countLabel[doc.count.unit], { n: new Intl.NumberFormat(preset.language).format(aboutCount(doc.count.amount)) })
+      ? fillTemplate(preset.countLabel[doc.count.unit], { n: new Intl.NumberFormat(preset.language, { useGrouping: true }).format(aboutCount(doc.count.amount)) })
       : "",
     byline: bylineOf(doc.author.name, preset.byline),
   };

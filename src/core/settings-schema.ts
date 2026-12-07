@@ -34,12 +34,12 @@ export interface Kind<V> {
   normalize(v: unknown, fallback: V): V;
 }
 
-type Lang<V> = { lang?: never; ptBR?: never } | { lang: "word" | "install"; ptBR: V };
+type Lang<V> = { lang?: never; ptBR?: never; it?: never } | { lang: "word" | "install"; ptBR: V; it: V };
 
 /**
  * One setting. `lang: "word"` keys are in the language sets and offered by the setup (their
  * order is `WORD_KEYS` in core/defaults.ts); `"install"` keys are in the sets but only an install
- * takes them. Both need a `ptBR` value.
+ * takes them. Each needs a `ptBR` and an `it` value.
  */
 export type Row<V> = { default: V; kind: Kind<V>; readBy: ReadBy } & Lang<V>;
 export type SettingsSchema = { [K in keyof EscritaSettings]-?: Row<EscritaSettings[K]> };
@@ -121,7 +121,7 @@ const UNIVERSE = "universe" as const;
 
 export const SETTINGS_SCHEMA = {
   // Books
-  chaptersFolder: { default: "Chapters", kind: word, readBy: ALWAYS, lang: "word", ptBR: "Capítulos" },
+  chaptersFolder: { default: "Chapters", kind: word, readBy: ALWAYS, lang: "word", ptBR: "Capítulos", it: "Capitoli" },
   chapterTemplate: { default: "", kind: text, readBy: ALWAYS },
   templatesFolder: { default: "", kind: optionalFolder, readBy: ["templates", "universe"] },
   storiesFolder: { default: "", kind: optionalFolder, readBy: ALWAYS },
@@ -135,12 +135,13 @@ export const SETTINGS_SCHEMA = {
     default: "Prologue, Preface, Foreword, Introduction, Interlude, Epilogue, Afterword", kind: trimmed, readBy: ["export", "outline"],
     lang: "word",
     // SF 10 names "Nota do autor"; the rest mirror the English list
-    ptBR: "Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio",
+    ptBR: "Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio", it: "Prologo, Prefazione, Presentazione, Introduzione, Nota dell'autore, Interludio, Epilogo, Postfazione",
   },
   statusProperty: { default: "status", kind: property, readBy: ALWAYS },
   stages: {
     default: DEFAULT_STAGES, kind: custom<StageMapping>(normalizeStages), readBy: ALWAYS, lang: "word",
     ptBR: stages({ idea: "ideia", draft: "rascunho", revision: "revisão", ready: "pronto", published: "publicado" }),
+    it: stages({ idea: "idea", draft: "bozza", revision: "revisione", ready: "pronto", published: "pubblicato" }),
   },
   otherStatusColors: { default: "", kind: text, readBy: ALWAYS },
   draftNewNotes: { default: true, kind: bool, readBy: ALWAYS },
@@ -154,7 +155,7 @@ export const SETTINGS_SCHEMA = {
   dailyGoal: { default: 1000, kind: number, readBy: ["goals"] },
   dayEndsAt: { default: 0, kind: number, readBy: ["goals", "darlings", "snapshots", "publish"] },
   trackFolders: { default: "", kind: text, readBy: ALWAYS },
-  excludeFolders: { default: "Templates", kind: text, readBy: ALWAYS, lang: "install", ptBR: "Modelos" },
+  excludeFolders: { default: "Templates", kind: text, readBy: ALWAYS, lang: "install", ptBR: "Modelos", it: "Modelli" },
   ignoreJumpsOver: { default: 1500, kind: number, readBy: ["goals"] },
   showStatusBar: { default: true, kind: bool, readBy: ["goals"] },
   explorerCounts: { default: true, kind: bool, readBy: SWITCH },
@@ -180,7 +181,7 @@ export const SETTINGS_SCHEMA = {
   // Export
   exportFolder: {
     default: "Escrita/Exports", kind: folder, readBy: ALWAYS,
-    lang: "word", ptBR: "Escrita/Exportações",
+    lang: "word", ptBR: "Escrita/Exportações", it: "Escrita/Esportazioni",
   },
   compileProperty: { default: "compile", kind: property, readBy: ["export"] },
   dedicationProperty: { default: "dedication", kind: property, readBy: ["export"] },
@@ -200,13 +201,13 @@ export const SETTINGS_SCHEMA = {
   screenplayTransitions: {
     default: "TO:", kind: word, readBy: ["export", "screenplay"], lang: "word",
     // Brazilian scripts: CORTA PARA:, FUSÃO PARA: (SP 1); the English TO: stays for pasted scripts
-    ptBR: "TO:, PARA:",
+    ptBR: "TO:, PARA:", it: "TO:, A:, SU:",
   },
   screenplayPage: { default: "letter", kind: enumOf<"letter" | "a4">(["letter", "a4"]), readBy: ["export"] },
   screenplaySceneNumbers: { default: false, kind: bool, readBy: ["export"] },
-  screenplayMore: { default: "(MORE)", kind: word, readBy: ["export"], lang: "word", ptBR: "(MAIS)" },
-  screenplayContinued: { default: "(CONT'D)", kind: word, readBy: ["export"], lang: "word", ptBR: "(CONT.)" },
-  screenplayCredit: { default: "Written by", kind: word, readBy: ["export"], lang: "word", ptBR: "Roteiro de" },
+  screenplayMore: { default: "(MORE)", kind: word, readBy: ["export"], lang: "word", ptBR: "(MAIS)", it: "(SEGUE)" },
+  screenplayContinued: { default: "(CONT'D)", kind: word, readBy: ["export"], lang: "word", ptBR: "(CONT.)", it: "(CONT.)" },
+  screenplayCredit: { default: "Written by", kind: word, readBy: ["export"], lang: "word", ptBR: "Roteiro de", it: "Scritto da" },
   screenplaySourceProperty: { default: "source", kind: property, readBy: ["export"] },
   screenplayDraftDateProperty: { default: "draftDate", kind: property, readBy: ["export"] },
 
@@ -214,18 +215,18 @@ export const SETTINGS_SCHEMA = {
   screenplayFont: { default: "courier", kind: enumOf<"courier" | "theme">(["courier", "theme"]), readBy: ["screenplay"] },
   screenplayTimes: {
     default: "DAY, NIGHT, CONTINUOUS, LATER", kind: word, readBy: ["screenplay"], lang: "word",
-    ptBR: "DIA, NOITE, CONTÍNUO, MAIS TARDE",
+    ptBR: "DIA, NOITE, CONTÍNUO, MAIS TARDE", it: "GIORNO, NOTTE, CONTINUO, PIÙ TARDI",
   },
 
   // Submissions
   submissionsFolder: {
     default: "Escrita/Submissions", kind: folder, readBy: ALWAYS,
-    lang: "word", ptBR: "Escrita/Envios",
+    lang: "word", ptBR: "Escrita/Envios", it: "Escrita/Invii",
   },
   submissionResults: {
     default: "pending, accepted, rejected, withdrawn", kind: word, readBy: ["submissions"], lang: "word",
     // the first word is "pending" (submissions/logic): pendente
-    ptBR: "pendente, aceito, recusado, retirado",
+    ptBR: "pendente, aceito, recusado, retirado", it: "in attesa, accettato, rifiutato, ritirato",
   },
   submissionWorkProperty: { default: "work", kind: property, readBy: ["submissions"] },
   submissionMarketProperty: { default: "market", kind: property, readBy: ["submissions"] },
@@ -234,7 +235,7 @@ export const SETTINGS_SCHEMA = {
   submissionRespondedProperty: { default: "responded", kind: property, readBy: ["submissions"] },
 
   // Snapshots
-  snapshotsFolder: { default: "Escrita/Snapshots", kind: vaultFolder, readBy: ["snapshots"], lang: "install", ptBR: "Escrita/Versões" },
+  snapshotsFolder: { default: "Escrita/Snapshots", kind: vaultFolder, readBy: ["snapshots"], lang: "install", ptBR: "Escrita/Versões", it: "Escrita/Istantanee" },
   snapshotBeforeFirstEdit: { default: false, kind: bool, readBy: ["snapshots"] },
   snapshotsKeepAuto: { default: 20, kind: int(1, Infinity), readBy: ["snapshots"] },
 
@@ -246,11 +247,11 @@ export const SETTINGS_SCHEMA = {
   showExplorerDots: { default: true, kind: bool, readBy: ["placeholders"] },
 
   // Threads
-  threadKeyword: { default: "thread", kind: word, readBy: ["threads"], lang: "word", ptBR: "thread" },
+  threadKeyword: { default: "thread", kind: word, readBy: ["threads"], lang: "word", ptBR: "thread", it: "filo" },
 
   // Darlings: the pt-BR interface calls them "darlings" too
-  darlingsNote: { default: "Darlings.md", kind: word, readBy: ["darlings"], lang: "word", ptBR: "Darlings.md" },
-  globalDarlingsNote: { default: "Darlings.md", kind: word, readBy: ["darlings"], lang: "word", ptBR: "Darlings.md" },
+  darlingsNote: { default: "Darlings.md", kind: word, readBy: ["darlings"], lang: "word", ptBR: "Darlings.md", it: "Brani tagliati.md" },
+  globalDarlingsNote: { default: "Darlings.md", kind: word, readBy: ["darlings"], lang: "word", ptBR: "Darlings.md", it: "Brani tagliati.md" },
 
   // Editor
   enterFlow: { default: false, kind: bool, readBy: ["typing"] },
@@ -262,7 +263,7 @@ export const SETTINGS_SCHEMA = {
   spellcheckOnDemand: { default: false, kind: bool, readBy: SWITCH },
 
   // Revision lens
-  lensLanguage: { default: "auto", kind: enumOf<"auto" | "pt-BR" | "en">(["auto", "pt-BR", "en"]), readBy: ALWAYS },
+  lensLanguage: { default: "auto", kind: enumOf<"auto" | "pt-BR" | "en" | "it">(["auto", "pt-BR", "en", "it"]), readBy: ALWAYS },
   lensListsNote: { default: "", kind: custom<string>((v, f) => (typeof v === "string" ? listsPath(v) : f)), readBy: ["lens"] },
   lensEchoWindow: { default: 40, kind: int(10, 200), readBy: ["lens"] },
   lensLongSentence: { default: 45, kind: int(15, 200), readBy: ["lens"] },
@@ -275,13 +276,14 @@ export const SETTINGS_SCHEMA = {
   lensShowRhythm: { default: true, kind: bool, readBy: ["lens"] },
 
   // Language: shared core, no settings row in 1.0
-  defaultsLanguage: { default: "en", kind: enumOf<"en" | "pt-BR">(DEFAULTS_LANGUAGES), readBy: ALWAYS },
+  defaultsLanguage: { default: "en", kind: enumOf<EscritaSettings["defaultsLanguage"]>(DEFAULTS_LANGUAGES), readBy: ALWAYS },
 
   // Forms (core/form.ts): the form rule's settings, read by the classifier
   formProperty: { default: DEFAULT_FORM_PROPERTY, kind: property, readBy: ALWAYS },
   formValues: {
     default: FORM_DEFAULTS, kind: formValues, readBy: ALWAYS, lang: "word",
     ptBR: { shortStory: "conto", essay: "ensaio", novella: "novela", novel: "romance", poem: "poema", fragment: "fragmento", screenplay: "roteiro" },
+    it: { shortStory: "racconto", essay: "saggio", novella: "romanzo breve", novel: "romanzo", poem: "poesia", fragment: "frammento", screenplay: "sceneggiatura" },
   },
   formFolders: { default: "", kind: text, readBy: ALWAYS },
 
@@ -289,10 +291,10 @@ export const SETTINGS_SCHEMA = {
   universeMode: { default: "off", kind: enumOf<"off" | "perBook" | "universe">(["off", "perBook", "universe"]), readBy: UNIVERSE },
   universeNote: {
     default: "Universe.md", kind: custom<string>((v, f) => normalizeNotePath(trimmedOr(v, f), f)), readBy: UNIVERSE,
-    lang: "word", ptBR: "Universo.md",
+    lang: "word", ptBR: "Universo.md", it: "Universo.md",
   },
   defaultUniverseFolders: { default: "", kind: text, readBy: UNIVERSE },
-  threadClosedWord: { default: "closed", kind: word, readBy: UNIVERSE, lang: "word", ptBR: "fechada" },
+  threadClosedWord: { default: "closed", kind: word, readBy: UNIVERSE, lang: "word", ptBR: "fechada", it: "chiuso" },
   universeProperty: { default: "universe", kind: property, readBy: UNIVERSE },
   typeProperty: { default: "type", kind: property, readBy: UNIVERSE },
   entryTypes: {
@@ -304,6 +306,13 @@ export const SETTINGS_SCHEMA = {
       event: ["event", "Events", "Event"],
     }),
     kind: entryTypes, readBy: UNIVERSE, lang: "word",
+    it: entries({
+      character: ["personaggio", "Personaggi", "Personaggio"],
+      place: ["luogo", "Luoghi", "Luogo"],
+      object: ["oggetto", "Oggetti", "Oggetto"],
+      group: ["gruppo", "Gruppi", "Gruppo"],
+      event: ["evento", "Eventi", "Evento"],
+    }),
     ptBR: entries({
       character: ["personagem", "Personagens", "Personagem"],
       place: ["lugar", "Lugares", "Lugar"],

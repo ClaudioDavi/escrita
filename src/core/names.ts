@@ -4,6 +4,7 @@
 import { NAME_TITLES } from "./name-titles";
 import { isStopWord } from "./stem/stopwords";
 import { normalizeWord, stem, type StemLang, type StemProfile } from "./stem";
+import { italianNameElisionTail } from "./stem/it";
 import { tokens } from "./tokens";
 
 /**
@@ -56,12 +57,14 @@ export interface Candidate { id: string; exact: boolean; origin: TermOrigin }
 
 export interface Occurrence { from: number; to: number; text: string; candidates: readonly Candidate[] }
 
-export function matchLang(setting: "auto" | "pt-BR" | "en", locale: string): StemLang | null {
+export function matchLang(setting: "auto" | "pt-BR" | "en" | "it", locale: string): StemLang | null {
   if (setting === "pt-BR") return "pt";
   if (setting === "en") return "en";
+  if (setting === "it") return "it";
   const code = (locale ?? "").trim().toLowerCase().split(/[-_]/)[0];
   if (code === "pt") return "pt";
   if (code === "en") return "en";
+  if (code === "it") return "it";
   return null;
 }
 
@@ -89,10 +92,10 @@ function splitHyphen(w: string): string[] {
 /** Letters without accents, case kept: the comparison of a case-sensitive term (Q23). */
 const stripAccents = (s: string): string => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").replace(/’/g, "'");
 
-/** The name titles ("Dona", "Dr"), normalized: the built-in tables for `lang` (both when null) plus the writer's extras (trailing dots dropped, blanks skipped). */
+/** The name titles ("Dona", "Dr"), normalized: the built-in tables for `lang` (pt, en and it when null) plus the writer's extras (trailing dots dropped, blanks skipped). */
 export function titleSet(lang: StemLang | null, extra: readonly string[]): Set<string> {
   const out = new Set<string>();
-  const langs: StemLang[] = lang ? [lang] : ["pt", "en"];
+  const langs: StemLang[] = lang ? [lang] : ["pt", "en", "it"];
   for (const l of langs) for (const t of NAME_TITLES[l]) out.add(normalizeWord(t));
   for (const t of extra) {
     const f = normalizeWord(t.replace(/\.+$/, "")).trim();
@@ -101,7 +104,7 @@ export function titleSet(lang: StemLang | null, extra: readonly string[]): Set<s
   return out;
 }
 
-/** `extraTitles` is the `nameTitles` setting; the built-in tables (core/name-titles.ts) are picked by `lang` (both when null). */
+/** `extraTitles` is the `nameTitles` setting; the built-in tables (core/name-titles.ts) are picked by `lang` (all three when null). */
 export function compileTerms(
   sources: readonly NameSource[],
   o: { lang: StemLang | null; extraTitles: readonly string[] },
@@ -161,8 +164,13 @@ export function compileTerms(
   return { terms, lang, signature, ignores };
 }
 
+// A lexical alternate for Italian elided names: `d'Andrea` also offers `Andrea`
+// without discarding the written token, so an exact registered D'Andrea/L'Aquila
+// still wins over the alternate.
+interface UnitAlt { text: string; folded: string }
+
 // Words of the text, hyphenated words split into parts that remember their group (Q25).
-interface Unit { from: number; to: number; text: string; folded: string; group: number }
+interface Unit { from: number; to: number; text: string; folded: string; group: number; alt?: UnitAlt }
 
 interface Matchable { words: readonly string[]; keys: readonly string[]; profile: StemProfile; caseSensitive: boolean }
 
@@ -244,6 +252,14 @@ export function findNames(mask: string, table: TermTable, from = 0, to = mask.le
   let group = 0;
   const fold = foldCached;
   for (const tk of tokens(mask, from, to)) {
+    const elided = lang === "it" ? italianNameElisionTail(tk.text) : null;
+    // d'Elena / L'Andrea: keep the written token and add the name after the elision
+    // as an alternate. The written token is what makes an exact L'Aquila, Dell'Olio
+    // or Gabriele d'Annunzio win over the lexical view. A capital bare D stays whole
+    // (D'Angelo), so surnames are not split.
+    const alt = elided && /^\p{Lu}/u.test(elided)
+      ? { text: elided, folded: fold(elided) }
+      : undefined;
     const folded = fold(tk.text);
     const parts = splitHyphen(tk.text);
     if (parts.length > 1) {
@@ -254,31 +270,36 @@ export function findNames(mask: string, table: TermTable, from = 0, to = mask.le
         at += p.length + 1;
       }
     } else {
-      units.push({ from: tk.from, to: tk.to, text: tk.text, folded, group: 0 });
+      units.push({ from: tk.from, to: tk.to, text: tk.text, folded, group: 0, ...(alt ? { alt } : {}) });
     }
   }
 
   // Stem keys per word and profile, kept across calls.
   const nameKeys = keyCacheFor(lang, "name");
   const wordKeys = keyCacheFor(lang, "word");
-  const keyOf = (u: Unit, profile: StemProfile): string => {
+  const keyFor = (folded: string, profile: StemProfile): string => {
     const cache = profile === "name" ? nameKeys : wordKeys;
-    let k = cache.get(u.folded);
+    let k = cache.get(folded);
     if (k === undefined) {
       if (cache.size >= CACHE_LIMIT) cache.clear();
-      k = wordKey(u.folded, lang, profile);
-      cache.set(u.folded, k);
+      k = wordKey(folded, lang, profile);
+      cache.set(folded, k);
     }
     return k;
   };
+  const keyOf = (u: Unit, profile: StemProfile): string => keyFor(u.folded, profile);
+  const altKeyOf = (u: Unit, profile: StemProfile): string | null =>
+    u.alt ? keyFor(u.alt.folded, profile) : null;
   const firstKeys = (u: Unit): string[] => {
-    if (lang === null) return [u.folded];
-    return [keyOf(u, "name"), keyOf(u, "word")];
+    if (lang === null) return u.alt ? [u.folded, u.alt.folded] : [u.folded];
+    const out = [keyOf(u, "name"), keyOf(u, "word")];
+    if (u.alt) out.push(keyFor(u.alt.folded, "name"), keyFor(u.alt.folded, "word"));
+    return out;
   };
 
   // Case-sensitive: the same letters in the same case, accents ignored; the end may differ (inflection).
-  const caseOk = (u: Unit, raw: string): boolean => {
-    const a = stripAccents(u.text);
+  const caseOk = (text: string, raw: string): boolean => {
+    const a = stripAccents(text);
     const b = stripAccents(raw);
     const n = Math.min(a.length, b.length);
     return a.slice(0, n) === b.slice(0, n);
@@ -293,10 +314,16 @@ export function findNames(mask: string, table: TermTable, from = 0, to = mask.le
         const p = units[i + k - 1];
         if (!(u.group !== 0 && u.group === p.group) && !GAP.test(mask.slice(p.to, u.from))) return 0;
       }
-      if (keyOf(u, t.profile) !== t.keys[k]) return 0;
+      let matched = u.text;
+      let ok = keyOf(u, t.profile) === t.keys[k];
+      if (!ok && altKeyOf(u, t.profile) === t.keys[k]) {
+        matched = u.alt!.text;
+        ok = true;
+      }
+      if (!ok) return 0;
       if (t.caseSensitive) {
-        if (!caseOk(u, t.words[k])) return 0;
-      } else if (t.profile === "name" && isUpper(t.words[k]) && !isUpper(u.text)) return 0; // G3: a capitalized word needs a capital
+        if (!caseOk(matched, t.words[k])) return 0;
+      } else if (t.profile === "name" && isUpper(t.words[k]) && !isUpper(matched)) return 0; // G3: a capitalized word needs a capital
     }
     return n;
   };

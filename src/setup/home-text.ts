@@ -20,6 +20,10 @@ const TEXT: Record<DefaultsLanguage, { mine: string; examples: string }> = {
     mine: "This note is yours. Escrita only draws the block below: what to write today, and where you left off.",
     examples: "The notes that start with “Example ·” are safe to delete whenever you like.",
   },
+  it: {
+    mine: "Questa nota è tua. Escrita visualizza soltanto il blocco qui sotto: cosa scrivere oggi e dove ti sei fermato.",
+    examples: "Puoi eliminare quando vuoi le note che iniziano con «Esempio ·».",
+  },
   "pt-BR": {
     mine: "Esta nota é sua. O Escrita só desenha o bloco abaixo: o que escrever hoje e onde você parou.",
     examples: "As notas que começam com “Exemplo ·” podem ser apagadas quando você quiser.",

@@ -172,12 +172,12 @@ export class LensView extends ItemView {
     if (s.lensShowReadability && lensLang) {
       const rd = m.readability;
       const row = sec.createDiv({ cls: "escrita-lens-line escrita-lens-readability" });
-      row.createSpan({ text: t("lens.measure.readability") });
+      row.createSpan({ text: t(lensLang === "it" ? "lens.measure.gulpease" : "lens.measure.readability") });
       const val = row.createSpan();
       if (rd) {
         val.createSpan({ cls: "escrita-lens-num", text: fmt(rd.score) });
-        val.createSpan({ cls: "escrita-lens-band", text: ` · ${t(`lens.band.${lensLang === "pt-BR" ? "pt" : "en"}.${rd.band}`)}` });
-        const key = `lens.band.${lensLang === "pt-BR" ? "pt" : "en"}.${rd.band}.meaning`;
+        val.createSpan({ cls: "escrita-lens-band", text: ` · ${t(`lens.band.${lensLang === "pt-BR" ? "pt" : lensLang === "it" ? "it" : "en"}.${rd.band}`)}` });
+        const key = `lens.band.${lensLang === "pt-BR" ? "pt" : lensLang === "it" ? "it" : "en"}.${rd.band}.meaning`;
         sec.createSpan({ cls: "escrita-lens-muted escrita-lens-detail", text: t(key) });
         sec.createSpan({
           cls: "escrita-lens-muted escrita-lens-faint escrita-lens-detail",

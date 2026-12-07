@@ -90,6 +90,14 @@ describe("menuEntry", () => {
     expect(menuEntry("Maria da Silva", "")?.word).toBe(false);
     expect(menuEntry("Maria silva", "")?.name).toBe(false);
     expect(menuEntry("Maria da", "")?.name).toBe(false);
+    expect(menuEntry("Gabriele d'Annunzio", "")?.name).toBe(true);
+    expect(menuEntry("Gabriele d’Annunzio", "")?.name).toBe(true);
+    expect(menuEntry("L'Aquila", "")?.name).toBe(true);
+    expect(menuEntry("L’Aquila", "")?.name).toBe(true);
+    expect(menuEntry("un'Elena", "")?.name).toBe(true);
+    expect(menuEntry("d'Andrea", "")?.name).toBe(true);
+    expect(menuEntry("d’Andrea", "")?.name).toBe(true);
+    expect(menuEntry("Maria dall'Acqua", "")?.name).toBe(true);
   });
   it("limits selections to one line and 1 to 6 words", () => {
     expect(menuEntry("a b c d e f g", "")).toBeNull();

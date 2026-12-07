@@ -28,7 +28,7 @@ export function shownResult(r: LensResult, text: string, list: readonly Dismissa
 
 /** Where the word lists note goes: the setting if set, else Word lists.md / Listas de palavras.md by language (English when none: rule 6). */
 export function listsTarget(setting: string, l: LensLang | null): string {
-  return listsPath(setting) || (l === "pt-BR" ? "Listas de palavras.md" : "Word lists.md");
+  return listsPath(setting) || (l === "pt-BR" ? "Listas de palavras.md" : l === "it" ? "Liste di parole.md" : "Word lists.md");
 }
 
 /**

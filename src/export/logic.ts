@@ -53,10 +53,11 @@ export function headingFormat(override: string, presetHeading: string): string {
 
 // ------------------------------------------------------------------ names
 
-/** Fixed file-name label of a preset: "Shunn", "pt-BR", and the screenplay pages "Letter" and "A4" (the same in every language). */
+/** Fixed file-name label of a preset: "Shunn", "pt-BR", "IT", and the screenplay pages "Letter" and "A4" (the same in every language). */
 export function presetLabel(id: string): string {
   if (id === "shunn") return "Shunn";
   if (id === "ptbr") return "pt-BR";
+  if (id === "it") return "IT";
   if (id === "letter") return "Letter";
   if (id === "a4") return "A4";
   return id;
@@ -164,7 +165,7 @@ export function dayMonthText(date: Date, locale: string): string {
   }
 }
 
-/** "3 Oct, 14:32" (en) or "3 out, 14:32" (pt-BR): the time is built by hand, always 24-hour. */
+/** "3 Oct, 14:32" (en) or "3 out, 14:32" (pt-BR, it): the time is built by hand, always 24-hour. */
 export function whenText(iso: string, locale: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

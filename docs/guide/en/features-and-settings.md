@@ -24,8 +24,9 @@ Open Settings › Escrita. The **Features** section is at the top. It has:
 
 - **Starting point**: three preset buttons and a label. See "Starting points" below.
 - **Writing language** (Idioma da escrita). Automatic follows Obsidian's language: any
-  Portuguese gives pt-BR and any English gives English. Another language gives none. The
-  revision lens and the matching of names read it. (It used to be in the Revision section.)
+  Portuguese gives pt-BR, any Italian gives Italian and any English gives English. Another
+  language gives none. The revision lens and the matching of names read it. (It used to be in
+  the Revision section.)
 - **Twenty switches in five groups**, each with one line on what it does. Stages are
   always on, because the outline, the Works tab and the publish check read them.
 
@@ -100,39 +101,41 @@ Escrita writes some words into your notes and reads others as folder and note na
 stage words, the chapters folder, the titles that take no chapter number, the results of a
 submission, the folders for exports, submissions and snapshots, the universe note and its
 type words, the form values and the thread words. These are all settings, and they start from
-a set of defaults in one language. Since 1.0 there are two sets, **English** and **Português
-(Brasil)**. The setup shows the choice as **Language of the defaults** (Idioma dos padrões).
+a set of defaults in one language. Escrita ships three sets, **English**, **Português
+(Brasil)** and **Italiano**. The setup shows the choice as **Language of the defaults**
+(Idioma dos padrões).
 
 - **A new install takes Obsidian's language**, once: any Portuguese picks the Brazilian set,
-  anything else picks English. The choice is then saved, so changing Obsidian's language later
-  doesn't move your words.
+  any Italian picks the Italian set, anything else picks English. The choice is then saved,
+  so changing Obsidian's language later doesn't move your words.
 - **An install that already has settings keeps English.** Updating from 0.9 changes no word,
   because your vault already relies on those words.
 - **Only the setup changes it afterwards**, and only when you tick it.
 
-What the Brazilian set holds:
+What the sets hold:
 
-| Setting | English | Português (Brasil) |
-|---|---|---|
-| Stage words | idea, draft, revision, ready, published | ideia, rascunho, revisão, pronto, publicado |
-| Chapters folder | Chapters | Capítulos |
-| Chapters without a number | Prologue, Preface, Foreword, Introduction, Interlude, Epilogue, Afterword | Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio |
-| Submission results | pending, accepted, rejected, withdrawn | pendente, aceito, recusado, retirado |
-| Export folder | Escrita/Exports | Escrita/Exportações |
-| Submissions folder | Escrita/Submissions | Escrita/Envios |
-| Snapshots folder | Escrita/Snapshots | Escrita/Versões |
-| Folders to ignore | Templates | Modelos |
-| Universe note | Universe.md | Universo.md |
-| Entry types and their folders | character (Characters), place (Places), object (Objects), group (Groups), event (Events) | personagem (Personagens), lugar (Lugares), objeto (Objetos), grupo (Grupos), evento (Eventos) |
-| Form values | short story, essay, novella, novel, poem, fragment, screenplay | conto, ensaio, novela, romance, poema, fragmento, roteiro |
-| Screenplay words (Transition endings, Continues label, Continued label, Credit line) | TO:, (MORE), (CONT'D), Written by | TO:, PARA:, (MAIS), (CONT.), Roteiro de |
-| Thread words | thread, closed | thread, fechada |
+| Setting | English | Português (Brasil) | Italiano |
+|---|---|---|---|
+| Stage words | idea, draft, revision, ready, published | ideia, rascunho, revisão, pronto, publicado | idea, bozza, revisione, pronto, pubblicato |
+| Chapters folder | Chapters | Capítulos | Capitoli |
+| Chapters without a number | Prologue, Preface, Foreword, Introduction, Interlude, Epilogue, Afterword | Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio | Prologo, Prefazione, Presentazione, Introduzione, Nota dell'autore, Interludio, Epilogo, Postfazione |
+| Submission results | pending, accepted, rejected, withdrawn | pendente, aceito, recusado, retirado | in attesa, accettato, rifiutato, ritirato |
+| Export folder | Escrita/Exports | Escrita/Exportações | Escrita/Esportazioni |
+| Submissions folder | Escrita/Submissions | Escrita/Envios | Escrita/Invii |
+| Snapshots folder | Escrita/Snapshots | Escrita/Versões | Escrita/Istantanee |
+| Folders to ignore | Templates | Modelos | Modelli |
+| Universe note | Universe.md | Universo.md | Universo.md |
+| Entry types and their folders | character (Characters), place (Places), object (Objects), group (Groups), event (Events) | personagem (Personagens), lugar (Lugares), objeto (Objetos), grupo (Grupos), evento (Eventos) | personaggio (Personaggi), luogo (Luoghi), oggetto (Oggetti), gruppo (Gruppi), evento (Eventi) |
+| Form values | short story, essay, novella, novel, poem, fragment, screenplay | conto, ensaio, novela, romance, poema, fragmento, roteiro | racconto, saggio, romanzo breve, romanzo, poesia, frammento, sceneggiatura |
+| Screenplay words (Transition endings, Continues label, Continued label, Credit line) | TO:, (MORE), (CONT'D), Written by | TO:, PARA:, (MAIS), (CONT.), Roteiro de | TO:, A:, SU:, (SEGUE), (CONT.), Scritto da |
+| Thread words | thread, closed | thread, fechada | filo, chiuso |
 
-The darlings notes keep the name `Darlings.md` in both. **Property names** (`status`, `target`,
-`type` and the rest) are not in either set: they are keys in your notes and stay English.
-Every value is still a setting you can change, and numbers and switches are the same in both
-sets. The snapshots folder and the excluded folder are set only for a new install. The setup
-never changes them, because they name places that already exist.
+The darlings notes are `Darlings.md` in English and Brazilian Portuguese, and
+`Brani tagliati.md` in Italian. **Property names** (`status`, `target`, `type` and the rest)
+are not in any set: they are keys in your notes and stay English. Every value is still a
+setting you can change, and numbers and switches are the same in all three sets. The snapshots
+folder and the excluded folder are set only for a new install. The setup never changes them,
+because they name places that already exist.
 
 This is a different setting from **Writing language**. The writing language decides which
 word lists the revision lens and the name matching read. The language of the defaults decides

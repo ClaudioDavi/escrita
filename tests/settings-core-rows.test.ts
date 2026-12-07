@@ -76,7 +76,7 @@ describe("the Features page", () => {
       ...FEATURE_GROUPS.map((g) => `settings.features.group.${g}`),
       "settings.lens.rules", "settings.lens.measures", "universe.settings.types", "universe.settings.names",
     ];
-    for (const language of ["en", "pt-BR"]) {
+    for (const language of ["en", "pt-BR", "it"]) {
       const dict = Object.assign({}, ...[coreStrings, lensStrings, exportStrings, submissionsStrings, universeStrings, screenplayStrings].map((s) => s[language])) as Record<string, string>;
       const texts = keys.map((k) => dict[k]);
       expect(texts.every((x) => typeof x === "string" && x !== ""), language).toBe(true);

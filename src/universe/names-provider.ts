@@ -20,8 +20,8 @@ export interface NamesProviderDeps {
   entries(): Iterable<Entry>;
   /** the scope of a note, per the current mode (kind none: it has no names) */
   scopeOf(path: string): Scope;
-  /** the language setting ("auto", "pt-BR", "en") */
-  language(): "auto" | "pt-BR" | "en";
+  /** the language setting ("auto", "pt-BR", "en", "it") */
+  language(): "auto" | "pt-BR" | "en" | "it";
   /** the Obsidian locale, for "auto" */
   locale(): string;
   /** the `nameTitles` setting, one title per line */

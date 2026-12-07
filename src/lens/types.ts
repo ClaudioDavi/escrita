@@ -6,7 +6,7 @@ import type { Token } from "../core/tokens";
 
 export type { Sentence } from "../core/sentences";
 
-export type LensLang = "pt-BR" | "en";
+export type LensLang = "pt-BR" | "en" | "it";
 /** The rules that are on unless switched off (`lensRulesOff`), in rule order. */
 export const RULES = ["echo", "adverb", "gerund", "crutch", "name", "long"] as const;
 /**

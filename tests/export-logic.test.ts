@@ -79,6 +79,8 @@ describe("file names (Q3, G1)", () => {
     // D2: an EPUB names its preset too, so two presets don't overwrite each other
     expect(exportFileName("A Casa", "epub", "ptbr")).toBe("A Casa (pt-BR).epub");
     expect(exportFileName("A Casa", "epub", "shunn")).toBe("A Casa (Shunn).epub");
+    expect(exportFileName("Il faro", "docx", "it")).toBe("Il faro (IT).docx");
+    expect(exportFileName("Il faro", "epub", "it")).toBe("Il faro (IT).epub");
     expect(presetLabel("custom")).toBe("custom");
   });
   it("keeps both with the export's date and time", () => {

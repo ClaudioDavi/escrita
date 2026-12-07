@@ -57,11 +57,13 @@ function measureRange(pass: LensPass, o: Opts, range?: Span): Measures {
   let words = 0;
   let speech = 0;
   let syl = 0;
+  let letters = 0;
   let s = range ? lowerBound(pass.speech, first < toks.length ? toks[first].from : Infinity, (r) => r.to + 1) : 0;
   for (; end < toks.length; end++) {
     const t = toks[end];
     if (range && t.to > range.to) break;
     words++;
+    if (o.lang === "it") letters += (t.text.match(/\p{L}/gu) ?? []).length;
     syl += pass.syllables[end] ?? 0;
     while (s < pass.speech.length && pass.speech[s].to < t.to) s++;
     if (s < pass.speech.length && pass.speech[s].from <= t.from) speech++;
@@ -81,7 +83,7 @@ function measureRange(pass: LensPass, o: Opts, range?: Span): Measures {
     scenes: [],
     sentences,
     syllables: sylTotal,
-    readability: o.lang ? readability(words, sentences, sylTotal, o.lang) : null,
+    readability: o.lang ? readability(words, sentences, sylTotal, o.lang, letters) : null,
   };
 }
 

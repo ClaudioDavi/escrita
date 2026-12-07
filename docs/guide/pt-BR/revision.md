@@ -138,7 +138,7 @@ na lista".
 
 ### Idioma
 
-A lente lê o **Idioma da escrita** (Automático, Português (Brasil) ou English), definido na
+A lente lê o **Idioma da escrita** (Automático, Português (Brasil), English ou Italiano), definido na
 página Recursos. Veja [Recursos e configurações](features-and-settings.md). Em outro idioma, as
 regras de ecos, advérbios, gerúndios e a legibilidade ficam desligadas, e o painel oferece
 **Abrir configurações** para você escolher um. Vícios, variantes de nome, frases longas e a
@@ -297,7 +297,7 @@ que você tem aberta.
 | Você vê | Por quê | O que fazer |
 |---|---|---|
 | A lente não mostra nada | A lente está desligada nesta nota, ou você está no modo de leitura | Execute **Ativar ou desativar a lente de revisão** e saia do modo de leitura |
-| Sem ecos, advérbios nem gerúndios | O idioma da escrita não é português nem inglês | Escolha um em Recursos |
+| Sem ecos, advérbios nem gerúndios | O idioma da escrita não é português, inglês nem italiano | Escolha um em Recursos |
 | Vícios ou variantes de nome nunca aparecem | Não há nota de listas, ou os títulos dela são outros | Execute **Criar a nota de listas de palavras** |
 | Uma palavra das listas não é marcada | Palavras inteiras casam como escritas: *começou a* não casa com *começaram a* | Liste cada forma |
 | "Já está na lista" | A palavra já está lá | Nada a fazer |

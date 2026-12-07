@@ -7,14 +7,16 @@
 // rules, splits a few vowel pairs, and consults a map of irregular words first.
 
 import type { LensLang } from "./types";
+import { countItalianSyllables } from "./italian-syllables";
 
 const MEMO_LIMIT = 50000;
-const memo: Record<LensLang, Map<string, number>> = { en: new Map(), "pt-BR": new Map() };
+const memo: Record<LensLang, Map<string, number>> = { en: new Map(), "pt-BR": new Map(), it: new Map() };
 
 /** For tests. */
 export function clearSyllableMemo(): void {
   memo.en.clear();
   memo["pt-BR"].clear();
+  memo.it.clear();
 }
 
 /** Syllables in one token: 1 or more for a token with letters, 0 for one without. Memoized per language (bounded). */
@@ -33,7 +35,7 @@ function countSyllables(word: string, lang: LensLang): number {
   let total = 0;
   for (const part of w.split(/[-‐‑–—]/)) {
     if (!/\p{L}/u.test(part)) continue;
-    total += lang === "en" ? enWord(part) : ptWord(part);
+    total += lang === "en" ? enWord(part) : lang === "it" ? countItalianSyllables(part) : ptWord(part);
   }
   return total;
 }
@@ -138,7 +140,7 @@ function enWord(raw: string): number {
   }
   w = w.replace(/[^a-z]/g, "");
   if (w === "") return /\p{L}/u.test(raw) ? 1 : 0;
-  const known = EN_IRREGULAR[w];
+  const known = Object.prototype.hasOwnProperty.call(EN_IRREGULAR, w) ? EN_IRREGULAR[w] : undefined;
   if (known !== undefined) return known + extra;
   return enCount(w) + extra;
 }

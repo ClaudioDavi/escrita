@@ -30,7 +30,8 @@ export function renderThreads(el: HTMLElement, ctx: PanelCtx, refs: ThreadRef[])
   if (counts.open === 0 && (!ctx.showClosed || counts.closed === 0)) {
     const box = el.createDiv({ cls: "escrita-universe-empty" });
     box.createSpan({ text: t(ctx.scope.kind === "none" ? "universe.view.empty.threadsOff" : "universe.view.empty.threads") });
-    box.createEl("code", { cls: "escrita-universe-sample", text: `%% ${s.threadKeyword}: ${lang().startsWith("pt") ? "a pergunta" : "the question"} %%` });
+    const sample = lang() === "pt-BR" ? "a pergunta" : lang() === "it" ? "la domanda" : "the question";
+    box.createEl("code", { cls: "escrita-universe-sample", text: `%% ${s.threadKeyword}: ${sample} %%` });
     box.createSpan({ text: t("universe.view.empty.threadsCommand", { command: t("universe.cmd.plantThread") }) });
   }
 

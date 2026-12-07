@@ -7,10 +7,12 @@
 // its `text` is the words joined by single spaces; offsets are always exact.
 
 import { findPhrase, tokens, type Token } from "../core/tokens";
-import { normalizeWord } from "../core/stem";
+import { normalizeWord, type StemLang } from "../core/stem";
 import { splitClitic } from "../core/stem/pt";
+import { italianLexicalWord, italianGerundBase, italianNameElisionTail } from "../core/stem/it";
 import type { Sentence } from "../core/sentences";
 import type { Lexicon, Match, RuleOptions } from "./types";
+import { stemLang } from "./lang";
 
 const UPPER = /^\p{Lu}/u;
 
@@ -66,12 +68,16 @@ function span(toks: readonly Token[], i: number, j: number): { from: number; to:
 /**
  * Words the note itself shows to be names: capitalized somewhere in mid-sentence.
  * A sentence-initial *Fernando* is then a name too, with no list to keep (rule 3).
+ * For Italian, an elided `d'Andrea`/`L'Andrea` also infers the name tail, even at a
+ * sentence start, because the capitalized tail is stronger evidence than the prefix.
  */
-export function inferredNames(toks: readonly Token[], sents: readonly Sentence[]): Set<string> {
+export function inferredNames(toks: readonly Token[], sents: readonly Sentence[], lang: StemLang | null = null): Set<string> {
   const lay = layout(toks, sents);
   const out = new Set<string>();
   for (let i = 0; i < toks.length; i++) {
-    if (isMidSentenceCapital(toks[i], lay.first[i])) out.add(normalizeWord(toks[i].text));
+    const tail = lang === "it" ? italianNameElisionTail(toks[i].text) : null;
+    if (tail && UPPER.test(tail)) out.add(normalizeWord(tail));
+    else if (isMidSentenceCapital(toks[i], lay.first[i])) out.add(normalizeWord(toks[i].text));
   }
   return out;
 }
@@ -94,8 +100,8 @@ export function adverbs(toks: readonly Token[], sents: readonly Sentence[], o: R
     const t = toks[i];
     const norm = normalizeWord(t.text);
     let hit = false;
-    if (o.lang === "pt-BR") {
-      const base = splitClitic(norm).base;
+    if (o.lang === "pt-BR" || o.lang === "it") {
+      const base = o.lang === "it" ? italianLexicalWord(norm) : splitClitic(norm).base;
       hit =
         base.endsWith("mente") &&
         [...base.slice(0, -5)].length >= ADVERB_MENTE_MIN &&
@@ -131,7 +137,7 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
   }
 
   const names = nameSet(o);
-  const seenNames = inferredNames(toks, sents);
+  const seenNames = inferredNames(toks, sents, stemLang(o.lang));
   const exceptions = new Set(lex.gerundExceptions);
   const ir = new Set(lex.irForms);
   const estar = new Set(lex.estarForms);
@@ -139,8 +145,8 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     const norm = normalizeWord(t.text);
-    const base = splitClitic(norm).base;
-    if (!GERUND_SUFFIX.test(base) || [...base].length <= 4) continue;
+    const base = o.lang === "it" ? italianGerundBase(norm) : splitClitic(norm).base;
+    if (!(o.lang === "it" ? /(?:ando|endo)$/.test(base) : GERUND_SUFFIX.test(base)) || [...base].length <= 4) continue;
     if (exceptions.has(base) || ignore.has(base) || ignore.has(norm)) continue;
     if (names.has(norm) || names.has(base)) continue;
     if (isMidSentenceCapital(t, lay.first[i])) continue;
@@ -151,7 +157,7 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
 
   // gerundismo: ir + estar + gerund, one sentence, at most one word between the parts
   for (let i = 0; i < toks.length; i++) {
-    if (!ir.has(normalizeWord(toks[i].text))) continue;
+    if (o.lang !== "pt-BR" || !ir.has(normalizeWord(toks[i].text))) continue;
     let found = -1;
     for (let a = 0; a <= GAP && found < 0; a++) {
       const e = i + 1 + a;
@@ -211,7 +217,7 @@ export function crutches(toks: readonly Token[], mask: string, o: RuleOptions): 
 /** Per sentence: how many tokens (words) it holds and which paragraph it is in. */
 export interface SentenceLayout { words: Uint16Array; para: Int32Array }
 
-const BLANK_LINE = /\n[ \t]*\n/;
+const BLANK_LINE = /\r?\n[ \t]*\r?\n/;
 
 /**
  * The words of each sentence and its paragraph number (a blank line between two sentences

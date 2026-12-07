@@ -24,4 +24,14 @@ export const appearsStrings: Strings = {
     "universe.appears.form.fragment": "fragmento",
     "universe.appears.form.screenplay": "roteiro",
   },
+  it: {
+    "universe.appears.more": "+{n}",
+    "universe.appears.form.shortStory": "racconto",
+    "universe.appears.form.essay": "saggio",
+    "universe.appears.form.novella": "romanzo breve",
+    "universe.appears.form.novel": "romanzo",
+    "universe.appears.form.poem": "poesia",
+    "universe.appears.form.fragment": "frammento",
+    "universe.appears.form.screenplay": "sceneggiatura",
+  },
 };

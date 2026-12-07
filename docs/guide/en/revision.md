@@ -134,7 +134,7 @@ notice says "Added to crutch words: «word»". A word already there says "Alread
 
 ### Language
 
-The lens reads the **Writing language** (Automatic, Português (Brasil) or English), set on the
+The lens reads the **Writing language** (Automatic, Português (Brasil), English or Italian), set on the
 Features page. See [Features and settings](features-and-settings.md). In another language the
 echo, adverb, gerund and readability rules are off, and the panel offers **Open settings** so you
 can choose one. Crutch words, name variants, long sentences and the dialogue share still work.

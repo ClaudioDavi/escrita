@@ -4,7 +4,7 @@
  * The names an empty home note setting adopts, in order. "Inicio.md" (no accent) is what 0.4
  * offered in pt-BR; a vault that has it still adopts it. The desk and the setup both use this.
  */
-export const HOME_NOTE_NAMES: readonly string[] = ["Home.md", "Início.md", "Inicio.md"];
+export const HOME_NOTE_NAMES: readonly string[] = ["Home.md", "Início.md", "Inicio.md", "Inizio.md"];
 
 /**
  * The vault path that `path` names, or null. Tiers, first hit wins: the exact spelling; the same

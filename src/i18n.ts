@@ -21,7 +21,7 @@ export function locale(): string {
 }
 
 export function lang(): string {
-  const l = locale().toLowerCase();
+  const l = locale().trim().toLowerCase().replace(/_/g, "-");
   if (l.startsWith("pt")) return "pt-BR";
   const exact = Object.keys(dicts).find((k) => k.toLowerCase() === l);
   if (exact) return exact;
@@ -36,12 +36,12 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k: string) => (k in vars ? String(vars[k]) : `{${k}}`));
 }
 
-/** Locale-aware number: 18420 → "18,420" / "18.420". */
+/** Locale-aware number: 18420 → "18,420" / "18.420". Four-digit numbers are grouped too (Italian's CLDR default would print 9000). */
 export function fmt(n: number): string {
-  return Math.round(n).toLocaleString(lang());
+  return Math.round(n).toLocaleString(lang(), { useGrouping: true });
 }
 
-/** plural("goals.days", 1) → t("goals.days.one", { n: "1" }); anything else → ".other" (right for en and pt-BR, including 0). */
+/** plural("goals.days", 1) → t("goals.days.one", { n: "1" }); anything else → ".other" (right for en, pt-BR and it, including 0). */
 export function plural(base: string, n: number, vars: Record<string, string | number> = {}): string {
   return t(pluralKey(base, n), { n: fmt(n), ...vars });
 }

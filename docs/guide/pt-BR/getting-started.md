@@ -35,8 +35,8 @@ O Escrita pede o Obsidian **1.13 ou mais novo**. Funciona no computador e no cel
 O Escrita nunca fala com um servidor. O que você escreve fica no seu cofre.
 
 Numa instalação nova, os padrões vêm do idioma do Obsidian, uma vez só: qualquer português dá
-padrões em português (status como `rascunho`, pastas como `Capítulos`) e qualquer outro idioma dá
-padrões em inglês. Eles ficam salvos, então não mudam quando o idioma do Obsidian muda. Uma
+padrões em português (status como `rascunho`, pastas como `Capítulos`), italiano dá padrões em
+italiano (`bozza`, `Capitoli`) e os demais idiomas dão padrões em inglês. Eles ficam salvos, então não mudam quando o idioma do Obsidian muda. Uma
 instalação nova também começa com o conjunto de recursos **Escritor** (veja
 [Recursos e configurações](features-and-settings.md)). Se você atualiza de uma versão
 anterior, nada muda: suas configurações e seus interruptores ficam como estavam.
@@ -66,7 +66,7 @@ A janela tem dois passos. Nada é gravado até você apertar **Criar** no segund
 - **O que você escreve?** **Contos e ensaios**, **Um romance** ou **Os dois**. Contos e ensaios
   cria uma pasta para eles (`Contos`). Um romance cria uma pasta para livros (`Livros`), onde
   cada livro ganha uma subpasta. Os dois cria as duas.
-- **Idioma dos padrões.** **English** ou **Português (Brasil)**. Começa no idioma do Obsidian.
+- **Idioma dos padrões.** **English**, **Português (Brasil)** ou **Italiano**. Começa no idioma do Obsidian.
   Decide só as palavras que o Escrita grava nas notas e usa como nomes: os status, os nomes de
   pastas e notas, as listas. A interface continua no idioma do Obsidian. As notas de exemplo e a
   nota inicial também são escritas nesse idioma.

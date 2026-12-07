@@ -53,7 +53,7 @@ function treeOf(files: Record<string, string>): VaultTree<N, N> {
 
 const empty: SetupVault = { folders: [], files: [], noteCounts: {}, openLeaves: 1, hasWorks: false };
 
-for (const language of ["en", "pt-BR"] as DefaultsLanguage[]) {
+for (const language of ["en", "pt-BR", "it"] as DefaultsLanguage[]) {
   describe(`setup examples (${language})`, () => {
     const choices: SetupChoices = { writes: "both", language, preset: "writer", universeMode: null, layout: "desk" };
     const settings = settingsAfter(defaultsFor(language), language);

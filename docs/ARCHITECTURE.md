@@ -115,8 +115,8 @@ must be generic (any vault, any language), theme-friendly and mobile-safe.
 - **Pure logic goes in files without `obsidian` imports** so vitest can test it.
   Obsidian-facing code stays thin.
 - **i18n.** Every user-visible string goes through `t("<module>.<key>", vars)`
-  from `src/i18n.ts`, with an English and a Brazilian Portuguese (`pt-BR`) entry in
-  `src/<module>/strings.ts`. Numbers go through `fmt(n)`. UI text is sentence case.
+  from `src/i18n.ts`, with English, Brazilian Portuguese (`pt-BR`) and Italian (`it`)
+  entries in `src/<module>/strings.ts`. Numbers go through `fmt(n)`. UI text is sentence case.
 - **Obsidian plugin guidelines** (the plugin will be submitted to the community list):
   no `innerHTML`/`outerHTML`/`insertAdjacentHTML` — build DOM with `createEl`/`createDiv`/`setText`/`setIcon`;
   no default hotkeys; command names without the plugin name; `this.plugin.registerEvent`/
@@ -558,11 +558,20 @@ lens now; the universe (U 1.2, U 1.4) reuses it without importing the lens.
     1b (`-ed` / `-ing`, undoubling, restoring `e`), 1c (`y` to `i`), Porter2's final-`e`
     rule, and `-ly` on stems of 4 or more letters (words like *family* and *reply* are
     kept).
+  - it: the published Snowball Italian algorithm (BSD-3-Clause, see
+    `THIRD_PARTY_NOTICES.md`): elision, prelude, RV/R1/R2, the standard suffixes
+    (`-azione`/`-uzione`/`-usione`, `-mente`, `-ità`, …), the verb suffixes, the final vowel and `-ch`/`-gh`.
+    It reproduces the official 37,426-word `voc.txt`/`output.txt` corpus exactly; the
+    evaluation script is `scripts/evaluate-italian.mjs`. `italianLexicalWord` offers a lexical
+    elision view (`l'amore` → `amore`, `coll'acqua` → `acqua`) for the rules, without
+    changing `stemIt`; `italianNameElisionTail` reads `d'Andrea`/`L'Andrea` while keeping
+    `D'Angelo` whole.
 - **`"name"` profile** (people and places): pt, plural and diminutive/augmentative only;
   no feminine step and no vowel or accent removal, so *Maria / Mariazinha* share a key
   but *Maria / Mário* and *Mariano / Mariana* do not. en, the possessive and a simple
   plural `-s` on stems of 3 or more letters that don't end in `s`; never Porter (*James*
-  stays `james`). Minimum stem is 2 characters. This narrows U 1.2's "plural, feminine,
+  stays `james`). it, the word is kept as written (no morphology), so *Mario / Maria* stay
+  apart. Minimum stem is 2 characters. This narrows U 1.2's "plural, feminine,
   diminutive and augmentative" for person and place entries.
 - **`splitClitic(normalized)`** (`core/stem/pt.ts`): strips one known clitic after the
   last hyphen (`me te se lhe lhes nos vos o a os as lo la los las no na`), returning
@@ -611,8 +620,8 @@ matches as its parts.
   text equals the term's (`Candidate.exact`), then explicit names and aliases over a derived
   first name, and leaves the occurrence for no one when more than one entry is still left.
 - **First names and titles.** For a character with `firstName` on, leading titles
-  (`core/name-titles.ts`, Portuguese and English tables picked by the writing language,
-  both when it is "auto" with another locale, extended by `nameTitles`) are skipped and
+  (`core/name-titles.ts`, Portuguese, English and Italian tables picked by the writing language,
+  all three when it is "auto" with another locale, extended by `nameTitles`) are skipped and
   the next word is a term when another word follows. The name minus its titles is also a
   term. Titles compare with accents kept.
 - **Ports.** `NamesPort` (`plugin.names`) holds one `NamesProvider`: `tableFor(path)` (the
@@ -632,7 +641,8 @@ matches as its parts.
 - **Name runs** (`core/name-runs.ts`, 0.9). `nameRuns(tokens, sentences, mask, lang)` finds the
   candidate names of a text: capitalized words one after the other, separated only by spaces or
   tabs, joined by the language's lowercase joiners (`NAME_JOINERS`: `de`, `da`, `do`, `das`,
-  `dos` in Portuguese, none in English). A run is a `NameRun { from, to, text, key }`, the key
+  `dos` in Portuguese, `di`, `de`, `del`, `della`, `dei`, `degli`, `delle`, `da` in Italian,
+  none in English). A run is a `NameRun { from, to, text, key }`, the key
   being `foldName(text)`. A run that starts a sentence loses a leading stop word ("A Joana"
   gives "Joana") and is skipped otherwise; English "I" and its contractions never start or
   join a run; with no language every run at a sentence start is skipped. The rule errs toward
@@ -1046,11 +1056,12 @@ ExportSource  →  ExportDoc  →  ManuscriptWriter<M, P>  →  string | Uint8Ar
   `id`, `language`, `page` (points; Letter or A4, one margin), `font`, `lineSpacing`,
   `indent`, `sceneBreak` text, `chapterHeading` template (`{n}`, `{title}`), the running
   `header` (`{surname}`, `{title}`, `{page}`), the `countLabel` per unit, `byline`,
-  `endMark`, and the ebook labels (`contentsLabel`, `coverLabel`, `startLabel`). The two
+  `endMark`, and the ebook labels (`contentsLabel`, `coverLabel`, `startLabel`). The three
   presets are in `src/core/presets.ts` (core, so the outline's reader reads them too):
-  `shunn` (US Letter, English labels) and `ptbr` (A4, Portuguese labels, "Capítulo {n} —
-  {title}", "FIM", "Sumário"). `presetForLanguage(lang)` is the language's preset (`ptbr`
-  for pt-BR, else `shunn`): export's default and the reader's heading.
+  `shunn` (US Letter, English labels), `ptbr` (A4, Portuguese labels, "Capítulo {n} —
+  {title}", "FIM", "Sumário") and `it` (A4, Italian labels, "Capitolo {n}: {title}",
+  "FINE", "Indice"). `presetForLanguage(lang)` is the language's preset (`it` for it-*,
+  `ptbr` for pt-BR, else `shunn`): export's default and the reader's heading.
 - **One title page, not four copies** (1.1, IMPROVEMENTS 46). `titlePageOf(doc, preset)` returns
   a `ManuscriptTitle { contact, count, byline }`: the contact block (the author's name, then the
   contact lines, trimmed, blanks left out), the rounded count in the preset's words and number
@@ -1650,10 +1661,10 @@ SF 10); the second, in 1.0.4, is new-work (see "Start a new work" below). It has
 One row per setting, in `SETTINGS_SCHEMA` (IMPROVEMENTS 53). A row holds the English
 `default`, a `kind` (how a loaded value is cleaned: `word`, `property`, `trimmed`, `text`,
 `folder`, `bool`, `number`, `int`, `enum`, `custom`…), `readBy` (the features that read it, or
-`"always"`, `"switch"`, `"universe"`) and, for the word-bearing keys, `lang` and the pt-BR value.
-`EscritaSettings` stays the interface and the table is checked against it with `satisfies`, so a
+`"always"`, `"switch"`, `"universe"`) and, for the word-bearing keys, `lang` and the pt-BR
+and Italian values. `EscritaSettings` stays the interface and the table is checked against it with `satisfies`, so a
 missing row, an extra row or a default of the wrong type fails the build. Derived from it:
-`DEFAULT_SETTINGS` (`schemaDefaults()`), the two default sets, `SETTING_FEATURES`, `UNIVERSE_KEYS`
+`DEFAULT_SETTINGS` (`schemaDefaults()`), the three default sets, `SETTING_FEATURES`, `UNIVERSE_KEYS`
 and `normalizeSettings` (`normalizeKeys`, each key cleaned by its kind with the install's set as
 the fallback). The universe's `defaultUniverseSettings` and `normalizeUniverse` are thin
 wrappers over the same rows. A new setting is one row, plus its field in the interface.
@@ -1662,13 +1673,13 @@ The file imports only leaf core files (and `EscritaSettings` as a type); never `
 `./defaults`, which import it. Shared helpers it needs moved to core with it: `core/entry-kinds.ts`,
 `core/language.ts`, and `listsPath`, `normalizeNotePath` and `cleanVaultFolder` in `core/paths.ts`.
 `tests/settings-imports.test.ts` fails if a core file imports a module folder, and
-`tests/settings-schema.test.ts` loads every row in both sets. Normalizers must be idempotent
+`tests/settings-schema.test.ts` loads every row in every set. Normalizers must be idempotent
 (`normalizeSettings` runs twice on a fresh install).
 
 ## Default sets (`core/defaults.ts`, 1.0)
 
 The word-bearing settings (stage words, folders, unnumbered titles, submission results,
-the universe's words: `WORD_KEYS`) have one default set per language, `en` and `pt-BR`
+the universe's words: `WORD_KEYS`) have one default set per language, `en`, `pt-BR` and `it`
 (`LANGUAGE_DEFAULTS`, read off the settings table: the rows with a `lang`). `WORD_KEYS` stays an
 explicit tuple because its order is the setup's; a compile-time check fails when it and the table
 disagree. Property names are never in a set: they stay English. Every other key
@@ -1681,8 +1692,9 @@ the setup. Loading merges the saved settings over `defaultsFor(defaultsLanguage)
 `normalizeSettings` restores a blank field from the same set (task 1.4). `SETUP_NAMES` holds
 the names the setup gives what it creates (home note, folders, examples).
 
-`INSTALL_KEYS` (`snapshotsFolder`, `excludeFolders`) are in both sets but are not word keys:
-a fresh install takes them from its set (pt-BR: `Escrita/Versões`, `Modelos`) and a blank
+`INSTALL_KEYS` (`snapshotsFolder`, `excludeFolders`) are in every set but are not word keys:
+a fresh install takes them from its set (pt-BR: `Escrita/Versões`, `Modelos`; Italian:
+`Escrita/Istantanee`, `Modelli`) and a blank
 snapshots folder comes back from it (`pluginRoot("snapshots", settings)`), but the
 setup never lists or moves them, because they name where things already are.
 
@@ -1727,7 +1739,7 @@ the first-run notice. The work is split so the Obsidian side stays thin:
   `notes.create` with `exists: "return"`; settings are saved once, after the files, and
   skipped if a folder failed; a failure is reported and nothing is undone.
 - `examples.ts` and `home-text.ts` hold the example texts and the home note's text, in the
-  setup's chosen language (`en` or `pt-BR`), not the interface's.
+  setup's chosen language (`en`, `pt-BR` or `it`), not the interface's.
 - `layout.ts` (with the pure `layout-plan.ts`): `applyLayout(plugin, layout)`, public
   workspace calls only, never closes a leaf. `desk` puts the home note in front, the outline
   and the lens on the right; `focus` enters writing mode. Panel ids come from `VIEW_TYPES`.
@@ -2037,7 +2049,7 @@ replaces and how to add one: `docs/TESTING.md`.
   least one chapter is published, the header shows one line (no separate dashboard view, rule 3):
   the gaps first, then "Next: 05 A volta", then "last published 30 Sep" (a future date is shown as
   written; a published chapter with no date shows its title instead). The date is "D MMM" in
-  pt-BR and "MMM D" in English. It reads `core/serial.ts` (`bookSerial`, built only when the publish
+  pt-BR and Italian and "MMM D" in English. It reads `core/serial.ts` (`bookSerial`, built only when the publish
   feature is on) and the line redraws when the publish switch changes. The "Publish next chapter"
   button beside it waits for a first published chapter, like the line, and calls
   `PublishNextPort.publishNext` read through `features.get("publish")`.
@@ -2396,7 +2408,8 @@ this module reads the vault, calls the writer and writes the file.
   title page (contact block and the rounded count on top, title and byline below; a page of its
   own for a book, the start of page 1 for a note), a page break before each front page and
   chapter, double spacing and the first-line indent, the running header "Surname / Title / page"
-  with a live page field from page 2, the end mark, and the language of the preset. Output rules:
+  with a live page field from page 2, the end mark, and the language of the preset (English,
+  pt-BR or Italian). Output rules:
   `tests/fixtures/manuscript/README.md`.
 - **Settings** (`settings-ui.ts`): the property names (`compileProperty`, `dedicationProperty`,
   `epigraphProperty`, `authorProperty`), `authorName`, `authorSurname` (empty means the last word
@@ -2413,7 +2426,7 @@ this module reads the vault, calls the writer and writes the file.
 - **Tests.** `tests/export-*.test.ts` (logic, source, Markdown, DOCX unzipped through
   `tests/support/zip-reader.ts`, title page, Fountain, screenplay), `tests/lifecycle-export*.test.ts`
   (lifecycle, modal, preview, renames, screenplay), and for the core
-  `classify-form`, `export-formats`, `fountain`, `screenplay-pages`, `pdf` and `screenplay-pdf`. Strings in `strings.ts` (English and pt-BR), styles in `styles.css`.
+  `classify-form`, `export-formats`, `fountain`, `screenplay-pages`, `pdf` and `screenplay-pdf`. Strings in `strings.ts` (English, pt-BR and Italian), styles in `styles.css`.
 
 ### submissions (`src/submissions/`, 0.8)
 
@@ -2528,8 +2541,8 @@ scans its files).
   to, text, related? }` with kind `base`, `gerundismo`, `chain` or `started`; an echo's
   `related` is the earlier occurrence. Rules take the tokens and sentences built once per
   pass and return matches whatever the settings; `analyze` filters. Language-bound rules
-  (echo, adverb, gerund) are off when the language is `null` (a locale that is neither pt
-  nor en). Built-in tables (`lexicon.ts`: adverb and gerund exceptions, forms of *ir* and
+  (echo, adverb, gerund) are off when the language is `null` (a locale that is neither pt,
+  en nor it). Built-in tables (`lexicon.ts`: adverb and gerund exceptions, forms of *ir* and
   *estar*, English start verbs) are language data picked by the language, not the
   author's values. Words the note capitalizes in mid-sentence count as names for the echo
   and gerund rules (`inferredNames`), on top of the listed names, so a sentence-initial
@@ -2586,13 +2599,16 @@ scans its files).
 - **Measures** (`measures.ts`, `readability.ts`, `syllables.ts`). Dialogue share is
   speech words over words read, from `dialogueInDoc` with the writer's quote and paragraph
   styles, per scene when there is more than one (split at `isSceneBreakAt`). Readability
-  is Martins et al. (1996) for pt-BR in four bands and Flesch for English in seven; the
-  score shown is clamped to 0-100 and the raw value is pinned in tests; "—" under 100
+  is Martins et al. (1996) for pt-BR in four bands, Flesch for English in seven, and
+  Gulpease for Italian in four bands (`89 + (300·sentences − 10·letters) / words`);
+  the score shown is clamped to 0-100 and the raw value is pinned in tests; "—" under 100
   words or 3 sentences, and off with no language. **Syllables are approximate on
   purpose** (about 95% exact on running text): the pt counter follows the dictionary
   split, so a rising sequence counts as two (*histó-ri-a*, *sé-ri-e*); the en counter
   counts vowel groups with silent `e`, `-ed` and `-es` rules and a map of irregular
-  words. Pinned by fixtures in `tests/fixtures/syllables/`.
+  words; the it counter follows vowel groups with a glide split and a small exception
+  table for unmarked stress. Pinned by fixtures in `tests/fixtures/syllables/` and the
+  Italian tests.
 - **Dismissals** (`dismiss.ts`, `shown.ts`, `panel-model.withoutDismissed`). A key is
   rule + normalized matched text + up to 3 normalized words either side, read from the
   live document at the match's mapped offsets; stored in `data.lensDismissed[path]` (500
@@ -2900,7 +2916,7 @@ ROADMAP-universe.md (Modes, 1.1, 1.3, 1.5). No network.
   thread, Create universe entry, Close thread, Move this book's entries to the universe.
   The migration also shows in a book note's file menu in universe mode.
 - **Strings.** `strings.ts` (commands, settings), `view-strings.ts`, `create-strings.ts`
-  and `migrate-strings.ts`, each with English and pt-BR; the type labels are the writer's
+  and `migrate-strings.ts`, each with English, pt-BR and Italian; the type labels are the writer's
   own and default to the localized names. Styles: `styles.css`, `view.css`, `create.css`,
   `migrate.css`, all `escrita-` classes on Obsidian variables, touch targets at least
   32px.

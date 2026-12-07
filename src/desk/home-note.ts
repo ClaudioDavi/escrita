@@ -7,7 +7,7 @@ import { resolveHomeNote } from "../core/home-note";
 
 /** Name offered for a new home note; the same names the setup and the defaults use. */
 export function offerName(): string {
-  return lang() === "pt-BR" ? "Início.md" : "Home.md";
+  return lang() === "pt-BR" ? "Início.md" : lang() === "it" ? "Inizio.md" : "Home.md";
 }
 
 class ConfirmCreateModal extends Modal {

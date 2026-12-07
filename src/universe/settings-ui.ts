@@ -154,7 +154,7 @@ function namesItems(ui: SettingsUi, plugin: EscritaPlugin): SettingGroupItem[] {
     }),
     textAreaRow(ui, {
       name: t("universe.settings.titles"),
-      desc: () => t("universe.settings.titles.desc", { list: builtinTitlesText(s.lensLanguage, locale(), (list) => t("universe.settings.titles.also", { list })) }),
+      desc: () => t("universe.settings.titles.desc", { list: builtinTitlesText(s.lensLanguage, locale(), (list) => t("universe.settings.titles.also", { list }), (list) => t("universe.settings.titles.alsoIt", { list })) }),
       placeholder: t("universe.settings.titles.none"),
       inputCls: "escrita-universe-titles",
       get: () => s.nameTitles,

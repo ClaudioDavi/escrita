@@ -2,7 +2,7 @@
 
 import type { Match, RuleId } from "./types";
 
-/** A rate per 1,000 words with exactly one decimal, in the reader's locale: 2.4 -> "2,4" (pt-BR), "2.4" (en). */
+/** A rate per 1,000 words with exactly one decimal, in the reader's locale: 2.4 -> "2,4" (pt-BR, it), "2.4" (en). */
 export function formatRate(n: number, locale: string): string {
   return n.toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 }

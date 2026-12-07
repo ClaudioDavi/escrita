@@ -50,7 +50,7 @@ export function lensSettingsItems(ui: SettingsUi, plugin: EscritaPlugin): Settin
     const key = r === "gerund" && english ? "gerund.en" : r;
     return toggleRow(ui, {
       name: t(`lens.rule.${key}`),
-      desc: r === "adverb" ? t(`settings.lens.rule.adverb.${lens ?? "none"}.desc`) : t(`settings.lens.rule.${key}.desc`),
+      desc: r === "adverb" ? t(`settings.lens.rule.adverb.${lens ?? "none"}.desc`) : t(r === "gerund" && lens === "it" ? "settings.lens.rule.gerund.it.desc" : `settings.lens.rule.${key}.desc`),
       get: () => !s.lensRulesOff.includes(r),
       set: (v) => {
         const off = s.lensRulesOff.filter((x) => x !== r);

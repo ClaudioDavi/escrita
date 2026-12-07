@@ -7,14 +7,21 @@ import {
   type Stage, type StageMapping,
 } from "./stages";
 
-import { isDefaultsLanguage } from "./defaults";
+import { isDefaultsLanguage, LANGUAGE_DEFAULTS } from "./defaults";
 
 const norm = (s: string): string => s.normalize("NFC").trim().toLowerCase();
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-export function migrateStages(legacy: unknown): { stages: StageMapping; otherStatusColors: string } {
+/** A mutable copy of `base` (the English defaults when omitted). */
+function copyStages(base: StageMapping = cloneDefaultStages()): StageMapping {
+  const out = {} as StageMapping;
+  for (const k of STAGES) out[k] = { ...base[k] };
+  return out;
+}
+
+export function migrateStages(legacy: unknown, base: StageMapping = cloneDefaultStages()): { stages: StageMapping; otherStatusColors: string } {
   const src = isRecord(legacy) ? legacy : {};
-  const stages = cloneDefaultStages();
+  const stages = copyStages(base);
   const str = (k: string): string => (typeof src[k] === "string" ? (src[k]).trim() : "");
 
   const published = str("publishedValue");
@@ -29,7 +36,7 @@ export function migrateStages(legacy: unknown): { stages: StageMapping; otherSta
   else return { stages, otherStatusColors: "" };
 
   // Q2: the positional rule names the idea, draft and revision words from lines 1-3.
-  const defaults = cloneDefaultStages();
+  const defaults = base;
   const untouched = (["idea", "draft", "revision"] as const).every((k) => stages[k].words === defaults[k].words);
   if (untouched && lines.length === 5 && lines.every((l) => l.value !== null)) {
     const v = lines.map((l) => l.value as string);
@@ -64,7 +71,8 @@ export function migrateSettings(raw: unknown): unknown {
   // 1.0 (Q1): a saved install without the key keeps the English defaults it relies on.
   const withLang = isDefaultsLanguage(raw.defaultsLanguage) ? raw : { ...raw, defaultsLanguage: "en" };
   if (isRecord(withLang.stages)) return withLang;
-  const { stages, otherStatusColors } = migrateStages(withLang);
+  const lang = isDefaultsLanguage(withLang.defaultsLanguage) ? withLang.defaultsLanguage : "en";
+  const { stages, otherStatusColors } = migrateStages(withLang, LANGUAGE_DEFAULTS[lang].stages);
   const kept = typeof withLang.otherStatusColors === "string" ? withLang.otherStatusColors : "";
   return { ...withLang, stages, otherStatusColors: otherStatusColors || kept };
 }

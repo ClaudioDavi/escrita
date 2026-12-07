@@ -67,7 +67,35 @@ function build(src: string): ReadonlySet<string> {
   return out;
 }
 
-const SETS: Record<StemLang, ReadonlySet<string>> = { pt: build(PT), en: build(EN) };
+const IT = `
+il lo la i gli le un uno una del dello della dei degli delle al allo alla ai agli alle
+dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle
+di a da in con su per tra fra senza verso contro dopo prima durante sopra sotto dentro fuori
+e ed o od ma se perché poiché mentre quando come che cui quale quali quindi dunque però oppure
+affinché benché purché giacché siccome sebbene qualora allorché laddove dacché finché
+perciò tuttavia eppure pertanto comunque malgrado nonostante mediante tramite attraverso
+entro oltre presso ove onde ecco po dove fino sino meno ovvero ossia bensì anziché
+c'è c'era c'erano c'ero c'eri c'eravamo c'eravate
+io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé costoro ce
+ciò codesto codesta codesti codeste costui costei colui colei esso essa
+mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre propria propri proprie
+questo questa questi queste quello quella quelli quelle tale tali altro altra altri altre stesso stessa stessi stesse
+qualche alcuno alcuna alcuni alcune ognuno ognuna ciascuna nessuna tanto tanta tanti tante quanto quanta quanti quante
+molto molta molti molte poco poca pochi poche tutto tutta tutti tutte ogni ciascuno nessuno nulla niente
+anche ancora sempre mai già non sì no qui qua lì là ora oggi poi allora così solo sola soli soltanto davvero
+quasi appena insieme forse invece proprio persino perfino addirittura almeno piuttosto secondo
+adesso nemmeno neanche insomma infatti appunto subito spesso talvolta affatto altrimenti
+sono sei siamo siete era eri eravamo eravate erano fui fosti fu fummo furono sia siano fosse fossero
+essere stato stata stati state sarà saranno sarebbe sarebbero
+avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe è
+fare fatto fatta faceva fecero fece faccio fanno fa andare andato andava vado vai va vanno
+dare diede dava davano davo davi davamo davate darò darai darà daremo darete daranno darei daresti darebbe daremmo dareste darebbero dà do
+dire detto detta dico dici dice dicono disse dissero diceva dicevano dicendo
+stare sto stai sta stanno stava stavano sa so potere posso può poteva possono
+dovere deve devono volere vuole voleva vogliono
+`;
+
+const SETS: Record<StemLang, ReadonlySet<string>> = { pt: build(PT), en: build(EN), it: build(IT) };
 
 /** Exposed for tests and for callers that need the size of a list. */
 export function stopWordCount(lang: StemLang): number {

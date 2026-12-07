@@ -40,6 +40,15 @@ describe("terms", () => {
     expect(pt([src("a", "Senhor Antunes")]).terms.map((x) => x.text).sort()).toEqual(["Antunes", "Senhor Antunes"]);
     expect(pt([src("a", "Maria")]).terms.map((x) => x.text)).toEqual(["Maria"]);
   });
+  it("reads dotted Italian titles as title fragments, not as the first name", () => {
+    for (const name of ["Dott.ssa Maria Rossi", "Sig.ra Elena Bianchi", "Sig.na Anna Verdi"]) {
+      const terms = compileTerms([src("a", name)], { lang: "it", extraTitles: [] }).terms.map((x) => x.text);
+      expect(terms, name).toContain(name.split(" ").at(-2));
+      expect(terms, name).not.toContain("ssa");
+      expect(terms, name).not.toContain("ra");
+      expect(terms, name).not.toContain("na");
+    }
+  });
   it("derives no first name with firstName false or for a non-person", () => {
     expect(pt([src("a", "Maria José", { firstName: false })]).terms).toHaveLength(1);
     expect(pt([src("a", "Rosa dos ventos", { person: false })]).terms).toHaveLength(1);

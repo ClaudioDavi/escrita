@@ -1,5 +1,5 @@
 // The word lists note (0.5 plan Q10, Q11, Q14). Pure: no obsidian imports.
-// Three headings, in Portuguese or English, hold one entry per line.
+// Three headings, in Portuguese, English or Italian, hold one entry per line.
 
 import type { LensLang, Lists } from "./types";
 import { listsPath } from "./settings";
@@ -10,6 +10,9 @@ type Section = keyof Lists;
 
 /** Fixed bilingual aliases, compared without case or accents (Q10). */
 export const HEADINGS: Record<string, Section> = {
+  "parole ricorrenti": "crutch",
+  nomi: "names",
+  ignora: "ignore",
   vicios: "crutch",
   "crutch words": "crutch",
   crutches: "crutch",
@@ -31,7 +34,8 @@ export function foldHeading(s: string): string {
 export function sectionOf(line: string): Section | null | undefined {
   const m = /^ {0,3}#{1,6}[ \t]+(.*?)[ \t]*#*[ \t]*$/.exec(line);
   if (!m) return undefined; // not a heading
-  return HEADINGS[foldHeading(m[1])] ?? null; // null: another heading, skip what follows
+  const key = foldHeading(m[1]);
+  return Object.prototype.hasOwnProperty.call(HEADINGS, key) ? HEADINGS[key] : null; // null: another heading, skip what follows
 }
 
 /** Parse the note's text into the three lists. Entries keep their casing; duplicates (case-folded) keep the first. */
@@ -75,6 +79,15 @@ interface Starter {
 }
 
 const STARTER: Record<LensLang, Starter> = {
+  it: {
+    title: "Liste di parole",
+    intro: "La lente di revisione legge questa nota. Una parola o espressione per riga.",
+    crutchHint: "parole ed espressioni che usi troppo spesso",
+    namesHint: "personaggi e luoghi; la lente segnala i nomi quasi uguali",
+    ignoreHint: "parole che la lente non deve segnalare",
+    crutch: "Parole ricorrenti", names: "Nomi", ignore: "Ignora",
+    words: ["all'improvviso", "a un tratto", "una specie di", "in qualche modo", "si rese conto"],
+  },
   "pt-BR": {
     title: "Listas de palavras",
     intro: "A lente de revisão lê esta nota. Uma palavra ou expressão por linha.",

@@ -40,7 +40,7 @@ export interface EpubBook {
  * scene break setting. Built by epubLayout; the writer reads nothing else.
  */
 export interface EpubLayout {
-  /** BCP 47, the preset's language: "en-US", "pt-BR" (`dc:language`, `xml:lang`) */
+  /** BCP 47, the preset's language: "en-US", "pt-BR", "it" (`dc:language`, `xml:lang`) */
   language: string;
   /** the byline under the title on the title page, with `{name}` (the preset's) */
   byline: string;

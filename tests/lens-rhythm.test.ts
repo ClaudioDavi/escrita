@@ -27,6 +27,10 @@ describe("pass: sentence words and paragraphs", () => {
     const p = passOf(`${para(2, 2)}\n\n${para(3)}\n\n\n${para(4, 4)}`);
     expect(Array.from(p.sentencePara)).toEqual([0, 0, 1, 2, 2]);
   });
+  it("numbers paragraphs by CRLF blank lines too", () => {
+    const p = passOf(`${para(2, 2)}\r\n\r\n${para(3)}`);
+    expect(Array.from(p.sentencePara)).toEqual([0, 0, 1]);
+  });
   it("keeps a single line break inside a paragraph", () => {
     const p = passOf(`${sent(2)}\n${sent(3)}`);
     expect(Array.from(p.sentencePara)).toEqual([0, 0]);

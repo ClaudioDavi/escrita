@@ -9,4 +9,7 @@ export const setupLayoutStrings: Strings = {
   "pt-BR": {
     "setup.layout.panelsFailed": "Alguns painéis não puderam ser abertos. Você pode abri-los pela paleta de comandos.",
   },
+  it: {
+    "setup.layout.panelsFailed": "Non è stato possibile aprire alcuni pannelli. Puoi aprirli dalla tavolozza dei comandi.",
+  },
 };

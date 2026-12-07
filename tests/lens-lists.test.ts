@@ -22,6 +22,10 @@ describe("parseLists", () => {
     const text = "---\ntitle: x\n---\n- stray\n## Vícios\n- a %% hidden %%\n%% one\ntwo %%\n- b\n## Notas\n- no\n## Nomes\n- Ana\n";
     expect(parseLists(text)).toEqual({ crutch: ["a", "b"], names: ["Ana"], ignore: [] });
   });
+  it("ignores an inherited object key as a heading", () => {
+    expect(parseLists("## constructor\n- x\n## Nomes\n- Ana").names).toEqual(["Ana"]);
+    expect(parseLists("## __proto__\n- x\n## Nomes\n- Ana").names).toEqual(["Ana"]);
+  });
   it("keeps duplicates once and normalizes to NFC", () => {
     const l = parseLists("## Nomes\n- João\n- João\n- joão\n");
     expect(l.names).toEqual(["João"]);

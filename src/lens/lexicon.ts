@@ -67,6 +67,31 @@ const build = (l: Lexicon): Lexicon => ({
 });
 
 export const LEXICON: Record<LensLang, Lexicon> = {
+  it: build({
+    adverbExceptions: words("mente demente clemente veemente semente fermente"),
+    // Italian words that end in -ando/-endo without being gerunds:
+    // - nouns, adjectives, names and music/maths terms (blando, brando, educando…);
+    // - the first person present of -ere verbs whose stem ends in -nd- (vendo, prendo,
+    //   scendo…). Without these, ordinary narration ("Vendo la casa") is underlined.
+    // The list is conservative, like the Portuguese one: when a form is genuinely
+    // ambiguous (morendo, stringendo) it stays flagged.
+    gerundExceptions: words(`
+      quando comando bando rimando domando mando
+      secondo mondo fondo profondo sfondo tondo rotondo
+      stupendo tremendo orrendo infando nefando
+      orlando armando fernando rolando nando
+      memorandum memorando dividendo reverendo referendo addendo sottraendo moltiplicando
+      educando laureando diplomando dottorando specializzando
+      blando brando
+      crescendo glissando accelerando rallentando ritardando smorzando sforzando calando
+      diminuendo rinforzando
+      accendo apprendo appendo arrendo ascendo attendo comprendo condiscendo
+      contendo difendo dipendo discendo distendo estendo fraintendo imprendo incendo
+      intendo intraprendo offendo pendo prendo pretendo propendo rendo riprendo
+      risplendo rivendo scendo sorprendo sospendo spendo stendo tendo trascendo vendo
+    `),
+    irForms: [], estarForms: [], startedForms: [],
+  }),
   "pt-BR": build({
     adverbExceptions: PT_ADVERB_EXCEPTIONS,
     gerundExceptions: PT_GERUND_EXCEPTIONS,

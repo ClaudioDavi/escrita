@@ -20,4 +20,13 @@ export const explorerStrings: Strings = {
     "explorer.tip.target": "{amount} de {target}",
     "explorer.tip.limit": "{amount}, limite de {limit}",
   },
+  it: {
+    "explorer.thousands": "{n}k",
+    "explorer.millions": "{n}M",
+    "explorer.tip.book": "{amount} in questo libro",
+    "explorer.tip.chapters": "{amount} nei capitoli",
+    "explorer.tip.folder": "{amount} nelle note monitorate",
+    "explorer.tip.target": "{amount} di {target}",
+    "explorer.tip.limit": "{amount}, limite {limit}",
+  },
 };

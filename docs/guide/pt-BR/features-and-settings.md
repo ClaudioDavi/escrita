@@ -26,9 +26,9 @@ Abra Configurações › Escrita. A seção **Recursos** fica no topo. Ela tem:
 
 - **Ponto de partida**: quatro botões de predefinição e uma etiqueta. Veja "Pontos de partida"
   abaixo.
-- **Idioma da escrita**. Automático segue o idioma do Obsidian: qualquer português dá pt-BR e
-  qualquer inglês dá inglês. Outro idioma dá nenhum. A lente de revisão e o reconhecimento de
-  nomes leem esse idioma. (Antes ele ficava na seção Revisão.)
+- **Idioma da escrita**. Automático segue o idioma do Obsidian: qualquer português dá pt-BR,
+  qualquer italiano dá italiano e qualquer inglês dá inglês. Outro idioma dá nenhum. A lente
+  de revisão e o reconhecimento de nomes leem esse idioma. (Antes ele ficava na seção Revisão.)
 - **Vinte interruptores em cinco grupos**, cada um com uma linha sobre o que faz. Os
   estágios ficam sempre ligados, porque o esboço, a aba Obras e a checagem de publicação leem
   os estágios.
@@ -107,38 +107,39 @@ O Escrita escreve algumas palavras nas suas notas e lê outras como nomes de pas
 palavras dos estágios, a pasta dos capítulos, os títulos que não levam número de capítulo, os
 resultados de um envio, as pastas de exportações, envios e versões, a nota do universo e as
 palavras dos tipos, os valores de forma, as palavras de roteiro e as palavras das threads. Tudo isso são configurações, e
-elas partem de um conjunto de padrões num idioma. Desde a 1.0 há dois conjuntos, **English** e
-**Português (Brasil)**. A preparação mostra a escolha como **Idioma dos padrões**.
+elas partem de um conjunto de padrões num idioma. O Escrita traz três conjuntos, **English**,
+**Português (Brasil)** e **Italiano**. A preparação mostra a escolha como **Idioma dos padrões**.
 
 - **Uma instalação nova usa o idioma do Obsidian**, uma vez: qualquer português escolhe o
-  conjunto brasileiro, qualquer outro idioma escolhe o inglês. A escolha é salva, então mudar
-  o idioma do Obsidian depois não mexe nas suas palavras.
+  conjunto brasileiro, qualquer italiano escolhe o italiano e os demais idiomas escolhem o
+  inglês. A escolha é salva, então mudar o idioma do Obsidian depois não mexe nas suas palavras.
 - **Uma instalação que já tem configurações continua em inglês.** Atualizar da 0.9 não muda
   nenhuma palavra, porque o seu cofre já depende delas.
 - **Depois, só a preparação muda o idioma**, e só quando você marca essa opção.
 
-O que o conjunto brasileiro contém:
+O que os conjuntos contêm:
 
-| Configuração | English | Português (Brasil) |
-|---|---|---|
-| Palavras dos estágios | idea, draft, revision, ready, published | ideia, rascunho, revisão, pronto, publicado |
-| Pasta dos capítulos | Chapters | Capítulos |
-| Capítulos sem número | Prologue, Preface, Foreword, Introduction, Interlude, Epilogue, Afterword | Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio |
-| Resultados de envio | pending, accepted, rejected, withdrawn | pendente, aceito, recusado, retirado |
-| Pasta das exportações | Escrita/Exports | Escrita/Exportações |
-| Pasta dos envios | Escrita/Submissions | Escrita/Envios |
-| Pasta das versões | Escrita/Snapshots | Escrita/Versões |
-| Pastas ignoradas | Templates | Modelos |
-| Nota do universo | Universe.md | Universo.md |
-| Tipos de entrada e pastas | character (Characters), place (Places), object (Objects), group (Groups), event (Events) | personagem (Personagens), lugar (Lugares), objeto (Objetos), grupo (Grupos), evento (Eventos) |
-| Valores de forma | short story, essay, novella, novel, poem, fragment, screenplay | conto, ensaio, novela, romance, poema, fragmento, roteiro |
-| Palavras de roteiro (Finais de transição, Rótulo de continua, Rótulo de continuação, Linha de crédito) | TO:, (MORE), (CONT'D), Written by | TO:, PARA:, (MAIS), (CONT.), Roteiro de |
-| Palavras das threads | thread, closed | thread, fechada |
+| Configuração | English | Português (Brasil) | Italiano |
+|---|---|---|---|
+| Palavras dos estágios | idea, draft, revision, ready, published | ideia, rascunho, revisão, pronto, publicado | idea, bozza, revisione, pronto, pubblicato |
+| Pasta dos capítulos | Chapters | Capítulos | Capitoli |
+| Capítulos sem número | Prologue, Preface, Foreword, Introduction, Interlude, Epilogue, Afterword | Prólogo, Prefácio, Apresentação, Introdução, Nota do autor, Interlúdio, Epílogo, Posfácio | Prologo, Prefazione, Presentazione, Introduzione, Nota dell'autore, Interludio, Epilogo, Postfazione |
+| Resultados de envio | pending, accepted, rejected, withdrawn | pendente, aceito, recusado, retirado | in attesa, accettato, rifiutato, ritirato |
+| Pasta das exportações | Escrita/Exports | Escrita/Exportações | Escrita/Esportazioni |
+| Pasta dos envios | Escrita/Submissions | Escrita/Envios | Escrita/Invii |
+| Pasta das versões | Escrita/Snapshots | Escrita/Versões | Escrita/Istantanee |
+| Pastas ignoradas | Templates | Modelos | Modelli |
+| Nota do universo | Universe.md | Universo.md | Universo.md |
+| Tipos de entrada e pastas | character (Characters), place (Places), object (Objects), group (Groups), event (Events) | personagem (Personagens), lugar (Lugares), objeto (Objetos), grupo (Grupos), evento (Eventos) | personaggio (Personaggi), luogo (Luoghi), oggetto (Oggetti), gruppo (Gruppi), evento (Eventi) |
+| Valores de forma | short story, essay, novella, novel, poem, fragment, screenplay | conto, ensaio, novela, romance, poema, fragmento, roteiro | racconto, saggio, romanzo breve, romanzo, poesia, frammento, sceneggiatura |
+| Palavras de roteiro (Finais de transição, Rótulo de continua, Rótulo de continuação, Linha de crédito) | TO:, (MORE), (CONT'D), Written by | TO:, PARA:, (MAIS), (CONT.), Roteiro de | TO:, A:, SU:, (SEGUE), (CONT.), Scritto da |
+| Palavras das threads | thread, closed | thread, fechada | filo, chiuso |
 
-As notas de darlings mantêm o nome `Darlings.md` nos dois. Os **nomes das propriedades**
+As notas de darlings são `Darlings.md` em inglês e português brasileiro, e `Brani tagliati.md`
+em italiano. Os **nomes das propriedades**
 (`status`, `target`, `type` e as demais) não estão em nenhum conjunto: são chaves nas suas
 notas e continuam em inglês. Todo valor continua sendo uma configuração que você pode mudar, e
-números e interruptores são iguais nos dois conjuntos. A pasta das versões e a pasta ignorada
+números e interruptores são iguais nos três conjuntos. A pasta das versões e a pasta ignorada
 só são definidas numa instalação nova. A preparação nunca as muda, porque apontam para lugares
 que já existem.
 

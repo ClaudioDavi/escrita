@@ -4,8 +4,9 @@
 
 import { stemEn } from "./en";
 import { stemPt } from "./pt";
+import { stemIt } from "./it";
 
-export type StemLang = "pt" | "en";
+export type StemLang = "pt" | "en" | "it";
 export type StemProfile = "word" | "name";
 
 const MEMO_LIMIT = 20000;
@@ -31,7 +32,7 @@ export function stem(word: string, lang: StemLang, profile: StemProfile = "word"
   const hit = bucket.get(word);
   if (hit !== undefined) return hit;
   const w = normalizeWord(word);
-  const out = lang === "pt" ? stemPt(w, profile) : stemEn(w, profile);
+  const out = lang === "pt" ? stemPt(w, profile) : lang === "it" ? stemIt(w, profile) : stemEn(w, profile);
   if (bucket.size >= MEMO_LIMIT) bucket.clear();
   bucket.set(word, out);
   return out;

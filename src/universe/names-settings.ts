@@ -9,15 +9,18 @@ const lower = (list: readonly string[]): string => list.map((x) => x.toLowerCase
 /**
  * The built-in titles for the writing language, as the description names them:
  * Portuguese gives its own table and then the English one in brackets; English gives
- * its own; an unknown language gives both, Portuguese first. `also` wraps the English
- * list ("(and {list} in English)").
+ * its own; Italian gives its own; an unknown language gives all three, Portuguese first.
+ * `alsoEn` wraps the English list ("(and {list} in English)") and `alsoIt` the Italian one.
  */
 export function builtinTitlesText(
-  language: "auto" | "pt-BR" | "en",
+  language: "auto" | "pt-BR" | "en" | "it",
   locale: string,
-  also: (list: string) => string,
+  alsoEn: (list: string) => string,
+  alsoIt: (list: string) => string,
 ): string {
   const lang = matchLang(language, locale);
   if (lang === "en") return lower(NAME_TITLES.en);
-  return `${lower(NAME_TITLES.pt)} ${also(lower(NAME_TITLES.en))}`;
+  if (lang === "it") return lower(NAME_TITLES.it);
+  const pt = `${lower(NAME_TITLES.pt)} ${alsoEn(lower(NAME_TITLES.en))}`;
+  return lang === "pt" ? pt : `${pt} ${alsoIt(lower(NAME_TITLES.it))}`;
 }

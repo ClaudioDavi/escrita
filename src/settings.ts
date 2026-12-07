@@ -202,7 +202,7 @@ export interface EscritaSettings extends UniverseSettings, FormSettings {
   spellcheckOnDemand: boolean;
 
   // Revision lens
-  lensLanguage: "auto" | "pt-BR" | "en";
+  lensLanguage: "auto" | "pt-BR" | "en" | "it";
   /** path of the word lists note; empty = none */
   lensListsNote: string;
   lensEchoWindow: number;
